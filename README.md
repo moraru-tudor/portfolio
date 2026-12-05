@@ -4,11 +4,11 @@ Proiectele mele, cu link către versiunea live a fiecăruia.
 
 | Proiect | Ce este | Link |
 |---|---|---|
-| **FoundUp** | Aplicație de finanțe personale cu ClearPay: măsoară cât de încărcat ești cognitiv din folosirea telefonului și amână cumpărăturile impulsive până treci un scurt test de claritate. Include o „casă” virtuală construită din economii, fonduri comune, simulator de criză și verificator de mesaje suspecte. | [foundup-app.vercel.app](https://foundup-app.vercel.app) |
-| **Nabu — Mission Lyra-1** | Proiect pentru NASA Space Apps Challenge 2026: un joc de habitat spațial în care ai grijă de sănătatea astronautului pe o misiune de 180 de zile, cu jurnal, teste, antrenamente și o consolă separată pentru psihologul de pe Pământ. | [nabu-lyra.vercel.app](https://nabu-lyra.vercel.app/) |
-| **RELOT** | Prototip de platformă logistică: loturi de marfă, oferte de transport comparate, hartă și rapoarte, cu planuri de abonament și un calculator de costuri. | [Vezi prototipul](https://claude.ai/artifact/MToNew7EiurDCqSZp7wDRw) |
-| **Patterns** | Jurnal de stare zilnic (30 de secunde pe zi) care îți arată ce îți influențează de fapt dispoziția. | [mood-patterns-finder.lovable.app](https://mood-patterns-finder.lovable.app/) |
-| **BeatDrop** | Joc de ritm în browser, în stil arcade de concert, cu patru culoare de note. | [Joacă BeatDrop](https://claude.ai/artifact/9EqRbwHiYBa8ZoX1zM7bcD) |
-| **Dulce Acasă** | Site pentru o cofetărie artizanală din București: meniu cu prețuri, torturi la comandă, formular de comandă, „produsul zilei”, galerie, recenzii și hartă. | [dulce-acasa-sweet-home.lovable.app](https://dulce-acasa-sweet-home.lovable.app/) |
+| **FoundUp** | aplicatie de finante personale cu clearpay: masoara cat de incarcat esti cognitiv din folosirea telefonului si amana cumparaturile impulsive pana treci un scurt test de claritate. include o "casa" virtuala construita din economii, fonduri comune, simulator de criza si verificator de mesaje suspecte. | [foundup-app.vercel.app](https://foundup-app.vercel.app) |
+| **Nabu — Mission Lyra-1** | proiect pentru nasa space apps challenge 2026: un joc de habitat spatial in care ai grija de sanatatea astronautului pe o misiune de 180 de zile, cu jurnal, teste, antrenamente si o consola separata pentru psihologul de pe pamant. | [nabu-lyra.vercel.app](https://nabu-lyra.vercel.app/) |
+| **RELOT** | prototip de platforma logistica: loturi de marfa, oferte de transport comparate, harta si rapoarte, cu planuri de abonament si un calculator de costuri. | [Vezi prototipul](https://claude.ai/artifact/MToNew7EiurDCqSZp7wDRw) |
+| **Patterns** | jurnal de stare zilnic (30 de secunde pe zi) care iti arata ce iti influenteaza de fapt dispozitia. | [mood-patterns-finder.lovable.app](https://mood-patterns-finder.lovable.app/) |
+| **BeatDrop** | joc de ritm in browser, in stil arcade de concert, cu patru culoare de note. | [Joacă BeatDrop](https://claude.ai/artifact/9EqRbwHiYBa8ZoX1zM7bcD) |
+| **Dulce Acasă** | site pentru o cofetarie artizanala din bucuresti: meniu cu preturi, torturi la comanda, formular de comanda, "produsul zilei", galerie, recenzii si harta. | [dulce-acasa-sweet-home.lovable.app](https://dulce-acasa-sweet-home.lovable.app/) |
 
 Pagina de portofoliu se află în [`index.html`](index.html) și poate fi publicată cu GitHub Pages (Settings → Pages → Deploy from branch → `main`).
