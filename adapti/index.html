@@ -1,0 +1,1492 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Adapti</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<style>
+/* Model: CLAR. Bară de navigare lipită sus, benzi pe toată lățimea, titluri mari 800, butoane-pastilă, carduri rotunjite 24px.
+   Culori: negru dominant, galbenul logo-ului Adapti (#FFE680) pentru scris, gri doar pentru text secundar și contururi. Un singur font: Atkinson Hyperlegible Next. */
+:root{
+  --bg:#000; --panel:#0f0d05; --panel2:#1a1608; --line:#3d3510;
+  --fg:#FFE680; --muted:#e8d68a; --accent:#FFE680; --accent2:#FFE680;
+  --ok:#FFE680; --warn:#FFE680;
+  --display:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif; --body:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1); --barh:68px;
+  --fs:1.05rem; --lh:1.65; --ls:0;
+  color-scheme:dark;
+}
+body.wide{--ls:.06em;--lh:2}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;min-height:100vh}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);padding:18px 12px;padding-left:max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;padding:0 8px 22px}
+.brand svg{width:30px;height:30px}
+.sec{font-size:.72rem;letter-spacing:.12em;color:var(--muted);padding:4px 10px;text-transform:uppercase}
+nav ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+nav button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--fg);cursor:pointer;font-size:.98rem}
+nav button:hover{background:var(--panel2)}
+nav button[aria-current="page"]{background:var(--panel2);font-weight:700;box-shadow:inset 3px 0 0 var(--accent)}
+nav svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+.dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+main{min-width:0;background:radial-gradient(1200px 500px at 70% -10%,color-mix(in srgb,var(--accent2) 22%,transparent),transparent 70%)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:12px max(16px,env(safe-area-inset-right,0px)) 12px 24px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--fg);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent);font-weight:700}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:.88rem}
+.pill{border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);border-radius:999px;padding:6px 12px;color:var(--accent)}
+.st{color:var(--muted)} .st b{color:var(--ok)}
+.acct{display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.8rem;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff}
+.acct small{display:block;color:var(--muted);font-size:.75rem}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:26px}
+.banner{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding:22px 26px;border-radius:18px;background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 10px 60px -20px var(--accent2)}
+.ring{width:92px;height:92px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:700;font-size:1.3rem;line-height:1}
+.ring small{font-size:.65rem;color:var(--muted);font-weight:400;margin-top:4px}
+.bt{flex:1;min-width:220px}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.bt h2{font-family:var(--display);font-weight:500;font-size:1.6rem;margin:.3em 0 .2em}
+.bt p{margin:0;color:var(--muted);font-size:.92rem}
+.cta{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;font-size:1rem}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,6vw,4rem);margin:0;color:var(--accent);line-height:1}
+.lead{color:var(--accent);opacity:.9;max-width:70ch;margin:.5em 0 0;font-size:1.08rem;line-height:1.6}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tool{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:9px 14px;border-radius:10px;font:inherit;font-size:.92rem;cursor:pointer}
+.tool[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.tool.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.ch{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:20px}
+.big{font-family:var(--display);font-size:3rem;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-family:var(--body);font-size:.95rem;color:var(--muted)}
+.docs{display:flex;gap:6px;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px}
+.pane{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:18px;min-width:0}
+.pane h3{margin:0 0 12px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.scan{aspect-ratio:3/4;max-width:100%;background:#e9e3d6;border-radius:6px;transform:rotate(-1.6deg);box-shadow:8px 10px 24px rgba(0,0,0,.45);padding:9% 8%;display:grid;grid-template-columns:1fr 1fr;gap:6%;position:relative;overflow:hidden}
+.scan::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(0,0,0,.18))}
+.col{display:flex;flex-direction:column;gap:7px}
+.ln{height:6px;background:#8b8478;border-radius:2px}.ln.h{height:11px;background:#3e3a33;width:70%}.ln.s{width:60%}
+.img{height:70px;background:#b9b1a2;border-radius:3px}
+.scap{margin-top:12px;font-size:.85rem;color:var(--muted);line-height:1.5}
+.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;font-size:.9rem}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.tag{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;flex:none}
+.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.wn{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+article{font-size:var(--fs);line-height:var(--lh);letter-spacing:var(--ls);word-spacing:calc(var(--ls)*2);max-width:68ch}
+article h2{font-family:var(--display);font-weight:600;font-size:1.6em;margin:0 0 .4em;line-height:1.2}
+article h3{font-size:1.15em;margin:1.2em 0 .3em}
+article p{margin:.5em 0}
+article ul{padding-left:1.3em}
+.tblw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:.6em 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--panel)}
+figure,.formula{margin:1em 0;border-left:4px solid var(--accent);background:var(--panel);padding:12px 14px;border-radius:0 10px 10px 0}
+figure b,.formula b{display:block;font-size:.75em;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.formula code{font-size:1.15em}
+.flag{border-left-color:var(--warn)} .flag b{color:var(--warn)}
+mark.reading{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:3px}
+.note{font-size:.82rem;color:var(--muted)}
+.view{display:grid;gap:26px}
+.card{display:grid;gap:14px;align-content:start}
+.sr{position:absolute;width:1px;height:1px;opacity:0}
+.drop{display:grid;place-items:center;gap:6px;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:40px 16px;cursor:pointer}
+#dropPrev{max-width:100%;border-radius:6px;box-shadow:6px 8px 20px rgba(0,0,0,.35)}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--panel2)}
+.steps{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.steps li.done{color:var(--ok)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.h2{font-family:var(--display);font-weight:600;font-size:1.4rem;margin:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:1rem}
+.alist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.alist li{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+textarea,select{font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;max-width:70ch}
+select{width:auto}
+.setlist{max-width:640px}
+.tab[aria-current]{color:var(--fg);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent);font-weight:700}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.cmp{grid-template-columns:1fr}}
+#origImg,#pv{width:100%;border-radius:6px;box-shadow:6px 8px 20px rgba(0,0,0,.35);display:block}
+.alist li.sel{border-color:var(--accent)}
+.profline{margin-top:6px!important;color:var(--accent)!important;font-weight:700}
+#scanImg{width:100%;border-radius:6px;box-shadow:6px 8px 20px rgba(0,0,0,.4)}
+.artwrap{position:relative}
+article{max-width:var(--measure,68ch)}
+.ruler{position:absolute;left:0;right:0;top:0;pointer-events:none;border-radius:6px;outline:2px solid var(--accent);box-shadow:0 0 0 100vmax color-mix(in srgb,var(--panel2) 72%,transparent)}
+body.p-amb .artwrap{overflow:hidden}
+.summary{border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin-bottom:14px;max-width:var(--measure,68ch);font-size:var(--fs);line-height:1.5}
+.summary ol{margin:.3em 0 0;padding-left:1.3em}
+.summary button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline}
+.tag.ok::before{content:"✓ "}.tag.wn::before{content:"⚠ "}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.cond.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.cond .opts{display:grid;gap:10px}
+.cond:not(.on) .opts{opacity:.55}
+.does{font-size:.85rem;color:var(--muted);margin:0;border-top:1px solid var(--line);padding-top:10px}
+.bar{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+#barIn{height:100%;width:0;background:var(--accent);transition:width .2s}
+.toast{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:16px;max-width:min(360px,calc(100vw - 40px));display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.4);z-index:20}
+body.p-gla .split{grid-template-columns:1fr!important}
+body.p-gla article,body.p-gla .summary{margin-inline:auto}
+@media (max-width:860px){.app{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding-right:max(12px,env(safe-area-inset-right,0px))}nav ul{grid-auto-flow:column;overflow-x:auto}.sec{display:none}.brand{padding-bottom:8px}.split{grid-template-columns:1fr}.scan{max-width:340px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Stil CLAR, negru și alb ===== */
+[hidden]{display:none!important}
+body{font:18px/1.55 var(--body);background:#000;color:#FFE680;overflow-x:clip}
+main{background:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#FFE680;color:#000;padding:10px 14px;border-radius:12px}
+:focus-visible{outline:3px solid #FFE680;outline-offset:3px;border-radius:10px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:#000;box-shadow:0 1px 0 var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:#000}
+.navin{max-width:1200px;margin:0 auto;height:var(--barh);display:flex;align-items:center;gap:20px;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.logo{all:unset;display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.02em;margin-right:auto;cursor:pointer;color:#FFE680}
+.tabs{display:flex;gap:4px}
+.tabs button{all:unset;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;font-weight:600;color:var(--muted);cursor:pointer;transition:background-color 150ms ease,color 150ms ease}
+.tabs button[aria-current]{color:#FFE680;background:#1a1608;box-shadow:inset 0 0 0 1px #5a4d12}
+.tabs button:focus-visible{outline:3px solid #FFE680}
+.tabs svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover) and (pointer:fine){.tabs button:hover{color:#FFE680}}
+.chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 6px;border:0;border-radius:99px;background:#1a1608;color:#FFE680;font:600 16px var(--body);cursor:pointer;box-shadow:inset 0 0 0 1px #5a4d12;transition:transform 160ms var(--ease)}
+.chip:active{transform:scale(.97)}
+.chip i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:#FFE680;color:#000}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:22ch}
+.wrap{max-width:1200px;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px));padding-block:0 72px;gap:0}
+.view{gap:28px}
+.view>header{padding-block:clamp(36px,5vw,80px) clamp(8px,2vw,20px)}
+.view>header h1{font:800 clamp(40px,5.6vw,72px)/1.02 var(--display);letter-spacing:-.03em;color:#FFE680;margin:0 0 16px;text-wrap:balance}
+.view>header h1 span{display:block}
+.view>header h1 .l3{color:var(--muted)}
+.lead{color:var(--muted)!important;opacity:1!important;font-size:20px;line-height:1.5;max-width:56ch;margin:0}
+.h2{font:800 clamp(28px,3.4vw,40px)/1.08 var(--display);letter-spacing:-.025em;margin:16px 0 0}
+.card{background:var(--panel);border:0;border-radius:24px;padding:clamp(18px,2.4vw,28px);box-shadow:inset 0 0 0 1px var(--line)}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:99px;background:transparent;color:#FFE680;box-shadow:inset 0 0 0 2px #FFE680;font:600 17px var(--body);cursor:pointer;white-space:nowrap;transition:transform 160ms var(--ease),background-color 150ms ease}
+.tool:active{transform:scale(.97)}
+.tool.primary{background:#FFE680;color:#000;box-shadow:none;font-weight:800}
+.tool:disabled{opacity:.4;cursor:not-allowed;transform:none}
+@media(hover:hover) and (pointer:fine){.tool:not(.primary):not(:disabled):hover{background:#1a1608}.tool.primary:not(:disabled):hover{background:#fff2b8}}
+.drop{gap:10px;padding:clamp(40px,6vw,72px) 20px;border:0;border-radius:28px;background:#080703;box-shadow:inset 0 0 0 3px #4a400f;transition:box-shadow 150ms ease}
+.drop:hover,.drop.over{background:#080703;box-shadow:inset 0 0 0 3px #FFE680}
+.drop .big{width:84px;height:84px;border-radius:24px;background:#FFE680;color:#000;display:grid;place-items:center;font-size:40px;margin-bottom:6px}
+.drop b{font-size:24px;letter-spacing:-.01em}
+.note{color:var(--muted)}
+.profline{color:#FFE680!important;font-weight:800}
+.bar{height:8px;background:#1a1608;border:0}
+#barIn{background:#FFE680}
+.tag.ok,.tag.wn{background:#FFE680;color:#000;border:0}
+.pane{background:#080703;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:20px}
+.pane h3{color:var(--muted)}
+.alist li{background:#080703;border-color:var(--line);border-radius:16px}
+.alist li.sel{border-color:#FFE680}
+input[type=checkbox]{accent-color:#FFE680;width:20px;height:20px}
+input[type=range]{accent-color:#FFE680}
+textarea,select{background:#080703;color:#FFE680;border:0;box-shadow:inset 0 0 0 2px var(--line);border-radius:14px;font:inherit}
+/* Profiluri: carduri mari, ca în model */
+.grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.cond{position:relative;padding:12px 12px 20px}
+.cond.on{box-shadow:inset 0 0 0 3px #FFE680}
+.cond>label.row{font-size:21px;letter-spacing:-.01em;padding:4px 8px 0}
+.cond .note,.cond .opts,.cond .does{margin-inline:8px}
+.cond .does{color:var(--muted);border-top:1px solid var(--line)}
+.cond.on::after{content:"✓ Activ";position:absolute;top:22px;right:22px;padding:4px 12px;border-radius:99px;background:#FFE680;color:#000;font-weight:800;font-size:14px}
+.sim{position:relative;height:120px;border-radius:16px;background:#fff;overflow:hidden;padding:46px 16px 0;margin-bottom:6px}
+.sim p{margin:0;font:600 14px/1.5 var(--body);color:#0f0d05}
+.sim::after{content:"";position:absolute;inset:0;pointer-events:none}
+.s-ref p{filter:blur(1.4px)}
+.s-dal{display:flex;gap:10px;align-items:end;padding-bottom:16px}.s-dal i{flex:1;height:46px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#0f0d05;background:#9a9a7a}
+.s-amb p{text-shadow:4px 2px 0 rgba(0,0,0,.3);filter:blur(.3px)}
+.s-gla::after{background:radial-gradient(circle at 50% 62%,transparent 0 16%,rgba(0,0,0,.95) 42%)}
+.s-cat p{filter:blur(1px)}.s-cat::after{background:rgba(255,255,255,.6)}
+/* Vizualizare PDF în aplicație */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.viewer{position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column}
+.vwbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));box-shadow:0 1px 0 var(--line);background:#000}
+.vwbar .tool{min-height:44px;padding:0 16px;font-size:16px}
+.vwtitle{display:grid;gap:2px;min-width:0}.vwtitle b{font-size:20px;overflow-wrap:anywhere}
+.vwbody{flex:1;overflow:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#vwPages{display:grid;gap:20px;justify-items:safe center;width:max-content;min-width:100%}
+#vwPages canvas{display:block;max-width:none;border-radius:6px;box-shadow:0 0 0 1px #333}
+.vwtext{max-width:70ch;margin:0 auto 28px;padding:20px 24px;border-radius:20px;background:#0f0d05;box-shadow:inset 0 0 0 1px var(--line);font-size:20px;line-height:1.6}
+.vwtext h2{font-size:1.6em;margin:.2em 0 .5em}.vwtext h3{font-size:1.25em;margin:1.2em 0 .4em}
+.vwtext figure{margin:1em 0;padding:12px 16px;border-left:4px solid #FFE680;background:#000;border-radius:0 12px 12px 0}
+/* Aspectul textului */
+.tset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.h3t{font:800 22px/1.2 var(--display);margin:0 0 4px;letter-spacing:-.01em}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+.sw{display:grid;justify-items:center;gap:6px;text-align:center;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font:700 22px/1 Georgia,serif;font-style:normal;box-shadow:0 0 0 1px #5a4d12}
+.sw:has(input:checked){color:var(--fg)}
+.sw:has(input:checked) i{box-shadow:0 0 0 3px #000,0 0 0 6px var(--fg)}
+.sw:has(input:focus-visible) i{outline:3px solid var(--fg);outline-offset:6px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line);font-weight:600}
+.trow:last-child{border-bottom:0}
+.trow select{width:auto;min-width:11em}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper .tool{min-height:44px;padding:0 14px}
+.stepper output{min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+.tprev{border-radius:16px;padding:18px 20px;margin:10px 0 14px;transition:background-color 200ms ease,color 200ms ease}
+.tprev b{display:block;font-size:1.3em;margin-bottom:.3em}.tprev p{margin:0}
+/* Citire audio */
+.s-orb{background:#000;padding:0;display:grid;place-items:center}
+.s-orb .w{display:flex;gap:6px;align-items:center;height:48px}.s-orb .w i{width:7px;border-radius:4px;background:var(--fg)}
+.vwtext .reading{outline:3px solid var(--fg);outline-offset:4px;border-radius:8px}
+.vwtext{background:var(--tbg,#0f0d05);color:var(--tfg,var(--fg));font-size:var(--tfs,20px);line-height:var(--tlh,1.6);letter-spacing:var(--tls,0);max-width:var(--tw,70ch)}
+
+.foot{box-shadow:0 -1px 0 var(--line);background:#000}
+.footin{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr repeat(2,minmax(0,1fr));gap:32px;padding-block:48px calc(48px + env(safe-area-inset-bottom,0px));padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.foot h3{font-size:16px;margin:0 0 12px}.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:#FFE680;text-decoration:underline}
+.foot p{margin:10px 0 0;color:var(--muted);font-size:16px;max-width:46ch}
+@media(max-width:820px){
+ .tabs{position:fixed;z-index:45;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));justify-content:space-around;max-width:460px;margin:0 auto;padding:6px;border-radius:26px;background:rgba(15,13,5,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 0 1px #333}
+ .tabs button{flex:1;flex-direction:column;gap:2px;min-height:56px;padding:6px 2px;font-size:12.5px;justify-content:center;border-radius:20px;text-align:center}
+ body{padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+ .chip span{max-width:12ch}
+ .footin{grid-template-columns:1fr 1fr}.footin>div:first-child{grid-column:1/-1}}
+@media (prefers-reduced-transparency:reduce){.tabs{background:#0f0d05!important}}
+/* Carduri de profil, după modelul din captură: culoare proprie, număr, simulare, titlu și descriere scurtă */
+.cond{background:var(--pc)!important;color:#000!important;box-shadow:none!important;border-radius:24px!important;padding:10px 10px 18px!important}
+.cond{--pc:#FFE680}
+.cond.on{box-shadow:0 0 0 5px var(--fg)!important}
+.cond.on::after{content:"✓ Ales"!important;background:#000!important;color:#fff!important;top:20px!important;right:20px!important}
+.cond>label.row{color:#000}.cond>label.row b{color:#000;font-size:20px;letter-spacing:-.01em}
+.cond .note{color:#111!important;font-size:16px;font-weight:600;margin-top:-6px}
+.cond .does{color:#222!important;border-top-color:rgba(0,0,0,.22)!important}
+.cond .opts{opacity:1!important;color:#000}.cond:not(.on) .opts{opacity:.72!important}
+.cond select{background:#fff!important;color:#000!important;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)!important}
+.cond input[type=checkbox],.cond input[type=range]{accent-color:#000}
+.sim{height:124px;padding:48px 14px 0;border-radius:16px}
+.sim .pn{position:absolute;top:8px;left:8px;z-index:2;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#000;color:var(--pc);font-weight:800;font-size:15px}
+.sim p{font-size:13px}
+.s-orb{background:#000!important}.s-orb .w i{background:#ffd60a!important}
+.s-dal{gap:12px;padding:0 18px 18px!important}.s-dal i{background:#b5a642!important}.s-dal i:nth-of-type(2){background:#a99b3e!important}.s-dal i:nth-of-type(3){background:#c3b354!important}
+.s-gla::after{background:radial-gradient(circle at 34% 64%,transparent 0 13%,rgba(17,17,17,.97) 31%)!important}
+.s-cat::after{background:rgba(255,248,225,.66)!important}
+/* Vocea */
+.vlist{display:grid;border-radius:16px;overflow:hidden;background:#0a0903;box-shadow:inset 0 0 0 1px var(--line);margin:10px 0 0}
+.vrow{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 16px;cursor:pointer}
+.vrow+.vrow{border-top:1px solid var(--line)}
+.vrow input{position:absolute;opacity:0;pointer-events:none}
+.vrow .vn{flex:1;display:grid;gap:1px}.vrow small{color:var(--muted);font-size:13px}
+.vrow .vck{opacity:0;font-weight:800;color:var(--fg)}.vrow:has(input:checked) .vck{opacity:1}.vrow:has(input:checked) b{color:var(--fg)}
+.vrow:has(input:focus-visible){outline:3px solid var(--fg);outline-offset:-3px;border-radius:14px}
+.seg{display:flex;gap:2px;padding:2px;border-radius:12px;background:#1a1608}
+.seg label{position:relative;min-width:56px;min-height:40px;display:grid;place-items:center;border-radius:10px;cursor:pointer;font-weight:600;font-variant-numeric:tabular-nums}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--fg);color:#000;font-weight:800}
+.seg label:has(input:focus-visible){outline:3px solid var(--fg);outline-offset:2px}
+/* marcajul care urmărește blocul citit */
+.vwtext{position:relative}
+#lamp{position:absolute;left:8px;right:8px;top:0;height:0;border-radius:16px;box-shadow:0 0 0 3px var(--fg);background:rgba(255,230,128,.07);opacity:0;pointer-events:none;transition:transform 340ms cubic-bezier(.32,.72,0,1),height 340ms cubic-bezier(.32,.72,0,1),opacity 200ms ease}
+@media (prefers-reduced-motion:reduce){#lamp{transition:opacity 150ms ease}}
+/* Mod profesor */
+.figrev{display:grid;gap:14px}
+.fr{display:grid;gap:10px;padding:16px;border-radius:18px;background:#0a0903;box-shadow:inset 0 0 0 1px var(--line)}
+.fr.flag{box-shadow:inset 0 0 0 3px #ff8f6b}
+.frhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.frst{font-weight:700;color:var(--muted)}.fr.flag .frst{color:#ff8f6b}
+.fr label,.two label{display:grid;gap:6px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
+.diaout{font-size:22px;font-weight:800;margin:6px 0 0;font-variant-numeric:tabular-nums}
+/* simulări 7 și 8 */
+.s-sta::after{background:radial-gradient(circle at 48% 66%,rgba(40,40,40,.95) 0 15%,rgba(40,40,40,.55) 24%,transparent 36%)!important}
+.s-ret::after{background:radial-gradient(circle at 22% 58%,rgba(30,20,20,.85) 0 7%,transparent 10%),radial-gradient(circle at 62% 76%,rgba(30,20,20,.8) 0 9%,transparent 13%),radial-gradient(circle at 80% 48%,rgba(30,20,20,.75) 0 5%,transparent 8%),radial-gradient(circle at 44% 88%,rgba(30,20,20,.7) 0 4%,transparent 7%)!important}
+/* Chenarul înainte / după, după model */
+.hero2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero2 .lead{margin-bottom:24px!important}
+.who{display:flex;gap:14px;align-items:baseline;max-width:44ch;padding-top:18px;box-shadow:0 -1px 0 var(--line)}
+.who b{flex:none;font-size:34px;letter-spacing:-.02em;white-space:nowrap;color:var(--fg)}
+.who span{font-size:15px;line-height:1.4;color:var(--muted)}.who a{color:inherit}
+.cmp2{position:relative;aspect-ratio:5/4;max-width:100%;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px var(--line);--pos:52%;user-select:none;touch-action:pan-y}
+.pg2{position:absolute;inset:0;padding:56px 7% 6%}
+.before2{background:#f3efe4;color:#555;font:11px/1.38 Georgia,serif}
+.before2 .hd2{display:flex;justify-content:space-between;font:italic 11px/1 Georgia,serif;color:#777;padding-bottom:6px;border-bottom:1px solid #bbb;margin-bottom:10px}
+.before2 h4{font:700 15px/1.2 Georgia,serif;color:#333;margin:0 0 8px}
+.cols2{columns:2;column-gap:16px;text-align:justify;hyphens:auto}.cols2 p{margin:0 0 6px}
+.fig2{break-inside:avoid;border:1px solid #aaa;height:64px;margin:4px 0 6px;display:grid;place-items:center;font-size:9px;color:#888;background:repeating-linear-gradient(45deg,#e9e4d6 0 4px,#efeadd 4px 8px)}
+.after2{background:#000;color:var(--fg,#FFE680);font-family:var(--body);clip-path:inset(0 0 0 var(--pos))}
+.after2 .ttl2{font-weight:800;font-size:clamp(20px,2.4vw,32px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+.after2 p{font-size:clamp(14px,1.45vw,19px);line-height:1.5;margin:0 0 10px}
+.after2 .hl2{margin:0 -12px 10px;padding:8px 12px;border-radius:12px;background:#1a1608;box-shadow:0 0 0 3px var(--fg,#FFE680)}
+.after2 .pl2{position:absolute;left:7%;bottom:7%;padding:8px 16px;border-radius:99px;background:var(--fg,#FFE680);color:#000;font-weight:800;font-size:15px}
+.tag2{position:absolute;top:12px;z-index:2;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700;background:rgba(0,0,0,.72);color:#fff;pointer-events:none}
+.tag2.l{left:12px}.tag2.r{right:12px;background:var(--fg,#FFE680);color:#000}
+.knob2{position:absolute;top:0;bottom:0;left:var(--pos);width:0;z-index:3;pointer-events:none}
+.knob2::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.knob2 i{position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:#000;box-shadow:0 6px 18px rgba(0,0,0,.4);display:grid;place-items:center;font:800 18px/1 var(--body);font-style:normal}
+.cmp2 input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4}
+.cmp2 input:focus-visible~.knob2 i{outline:3px solid var(--fg);outline-offset:3px}
+.sample2{font-size:14px;margin:10px 0 0}
+/* sursa și marcajele AI */
+.trmeta{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:8px 0 0}.trmeta dt{font-weight:800}.trmeta dd{margin:0;color:var(--muted)}
+@media(max-width:820px){.hero2{grid-template-columns:1fr}.cmp2{aspect-ratio:4/4.3}.trmeta{grid-template-columns:1fr}.trmeta dd{margin-bottom:6px}}
+/* Verificare */
+.vfpages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:12px 0}
+.vfp{display:grid;gap:10px;padding:16px;border-radius:18px;background:#0a0903;box-shadow:inset 0 0 0 1px var(--line)}
+.vfp label,.q label{display:grid;gap:6px;font-weight:600}
+.vfp select{justify-self:start}
+.vfRes{margin:0;font-weight:700}
+.rolist{display:grid;gap:14px;margin-top:12px}
+.ro{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;padding:14px;border-radius:18px;background:#0a0903;box-shadow:inset 0 0 0 1px var(--line)}
+.roimg img{width:100%;border-radius:8px;display:block}
+.rotxt p{margin:6px 0 10px;font-size:15px;color:var(--muted);max-height:9.5em;overflow:auto}
+.qlist{display:grid;gap:12px;padding-left:1.4em;margin:12px 0}
+.q{display:grid;gap:8px}
+.q input[type=text]{font:inherit;color:var(--fg);background:#0a0903;border:0;border-radius:12px;padding:10px 12px;box-shadow:inset 0 0 0 2px var(--line)}
+.vfsum{font-size:20px;line-height:1.5;font-weight:700;margin:6px 0 10px}
+#blackout{position:fixed;inset:0;z-index:90;background:#000;cursor:none}
+@media(max-width:700px){.ro{grid-template-columns:1fr}}
+/* bara de sus: etichetele rămân pe un rând */
+@media(min-width:821px){.tabs button{white-space:nowrap;padding:0 12px;font-size:16px}.navin{gap:12px}.chip span{max-width:13ch}}
+@media(min-width:821px) and (max-width:1240px){.tabs svg,.tabs .aa{display:none}.logo{font-size:21px}}
+/* cazuri de eșec */
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:12px}
+.fc{display:grid;gap:8px;align-content:start;padding:16px;border-radius:18px;background:#0a0903;box-shadow:inset 0 0 0 1px var(--line)}
+.fc b{font-size:18px}.fc p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}.fct{font-weight:800;color:var(--fg)}
+.fclist{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;color:var(--muted)}.trmeta a{color:var(--fg)}
+</style>
+
+<a class="skip" href="#main">Sari la conținut</a>
+<header class="nav"><div class="navin">
+  <button class="logo" data-go="upload" aria-label="Adapti, pagina de încărcare"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 34 20 6l11 28" fill="none" stroke="#FFE680" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25" r="3.8" fill="#FFE680"/></svg>Adapti</button>
+  <nav class="tabs" aria-label="Secțiuni">
+    <button data-go="upload" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 13v5.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>Încarcă PDF</button>
+    <button data-go="vedere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-6 17-6 20 0-3 6-17 6-20 0z"/><circle cx="12" cy="12" r="3"/></svg>Profilul de vedere</button>
+    <button data-go="text"><span class="aa" aria-hidden="true" style="font:700 19px/1 Georgia,serif">Aa</span>Aspectul textului</button>
+    <button data-go="prof"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 5-5.2"/></svg>Profesor</button>
+    <button data-go="verif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>Verificare</button>
+  </nav>
+  <button class="chip" data-go="vedere" aria-live="polite"><i id="chipN">0</i><span id="chipT">Alege profilul</span></button>
+</div></header>
+
+<main id="main">
+  <div class="wrap">
+   <div class="view" id="v-lectie" hidden>
+    <section class="banner" aria-label="Starea lecției">
+      <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="50" cy="50" r="44" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="34.6"/></svg><span>7/8<small>pagini</small></span></div>
+      <div class="bt">
+        <div class="eyebrow"><i></i>Procesare · aproape gata</div>
+        <h2>Lecția poate fi citită cu NVDA sau ascultată.</h2>
+        <p>Titlurile, listele și tabelele sunt în ordinea corectă. O diagramă are nevoie de verificarea profesorului.</p>
+        <p class="profline" id="profLine"></p>
+      </div>
+      <button class="cta" id="bannerPlay">Ascultă lecția →</button>
+    </section>
+
+    <header>
+      <h1>Lecția ta</h1>
+      <p class="lead">Adapti transformă o lecție scanată într-un document pe care îl poți parcurge singur: cu cititorul de ecran, cu text mare sau ascultând versiunea audio.</p>
+    </header>
+
+    <div class="tools" role="toolbar" aria-label="Opțiuni de citire">
+      <button class="tool" id="smaller" aria-label="Micșorează textul">A−</button>
+      <button class="tool" id="bigger" aria-label="Mărește textul">A+</button>
+      <button class="tool" id="hc" aria-pressed="false">Contrast ridicat</button>
+      <button class="tool" id="wide" aria-pressed="false">Spațiere mare</button>
+      <button class="tool primary" id="play">▶ Citește cu voce tare</button>
+      <button class="tool" id="pdfBtn">⬇ Descarcă PDF adaptat</button>
+    </div>
+    <p class="note" id="pdfMsg" aria-live="polite" style="margin:-14px 0 0"></p>
+
+    <section class="card" aria-labelledby="doctitle">
+      <div class="ch">
+        <div>
+          <div class="eyebrow" id="doctitle">Lecție procesată · manuale.edu.ro (exemplu)</div>
+          <div class="big" id="bigstat">8 <small>pagini · 12 titluri · 2 imagini descrise</small></div>
+        </div>
+        <div class="docs" role="tablist" aria-label="Alege lecția">
+          <button class="tab" role="tab" aria-selected="true" data-doc="ist">Istorie</button>
+          <button class="tab" role="tab" aria-selected="false" data-doc="bio">Biologie</button>
+          <button class="tab" role="tab" aria-selected="false" data-doc="fiz">Fizică</button>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="pane" id="scanPane">
+          <h3>Înainte · pagina originală</h3>
+          <img id="scanImg" alt="Pagina originală încărcată, înainte de adaptare" hidden>
+          <div class="scan" id="scanMock" role="img" aria-label="Previzualizare a paginii scanate, fotografiată cu telefonul, ușor înclinată și umbrită">
+            <div class="col"><div class="ln h"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="img"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
+            <div class="col"><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln h"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div>
+          </div>
+          <p class="scap" id="scap">Pagina 3 din 8. Fotografiată cu telefonul, înclinată 4°, umbră pe dreapta. Corectată automat înainte de OCR.</p>
+          <h3 style="margin-top:18px">Verificări</h3>
+          <ul class="checks" id="checks"></ul>
+        </div>
+
+        <div class="pane" id="docPane">
+          <h3 id="afterH">După · text structurat</h3>
+          <nav id="summary" class="summary" aria-label="Rezumat și cuprins" hidden></nav>
+          <div class="artwrap"><article id="doc" lang="ro" tabindex="0"></article><div class="ruler" id="ruler" hidden></div></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">Prototip grafic: conținutul și procentele sunt exemple, iar procesarea PDF reală (OCR Tesseract în română) urmează în pasul următor.</p>
+    </section>
+   </div>
+
+   <div class="view" id="v-upload">
+    <header class="hero2">
+     <div><h1><span>Manualul,</span><span>reașezat pentru</span><span class="l3">ochii tăi.</span></h1><p class="lead">Încarci pagina din manual. Adapti o citește, o pune în ordine, descrie diagramele și ți-o arată cum vezi tu, sau ți-o citește cu voce tare.</p>
+      <div class="who"><b>2,2 mld.</b><span>de oameni au o deficiență de vedere, după <a href="https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment">Organizația Mondială a Sănătății</a>. Și ei învață din aceleași manuale.</span></div></div>
+     <div>
+      <div class="cmp2" id="cmp2">
+       <div class="pg2 before2" aria-hidden="true"><div class="hd2"><span>Biologie, clasa a V-a</span><span>47</span></div><h4>Celula vegetală</h4>
+        <div class="cols2"><p>Celula este unitatea de bază a vieții. Plantele sunt alcătuite din celule vegetale, care au câteva părți pe care celulele animale nu le au.</p><div class="fig2">Fig. 3.2</div><p>Peretele celular dă formă și protecție celulei. Cloroplastele conțin clorofilă și realizează fotosinteza.</p><p>Vacuola mare depozitează apă și substanțe. Nucleul controlează activitatea celulei.</p><p>Observă figura 3.2 și numește părțile celulei.</p></div></div>
+       <div class="pg2 after2" aria-hidden="true"><p class="ttl2">Celula vegetală</p><p>Celula este unitatea de bază a vieții.</p><p class="hl2">Plantele sunt alcătuite din celule vegetale.</p><p>Ele au câteva părți pe care celulele animale nu le au.</p><div class="pl2">▶ Ascultă</div></div>
+       <span class="tag2 l">Manualul scanat</span><span class="tag2 r">În Adapti</span>
+       <input type="range" id="cmp2r" min="0" max="100" value="52" aria-label="Compară pagina scanată cu pagina din Adapti">
+       <div class="knob2" aria-hidden="true"><i>‹›</i></div>
+      </div>
+      <p class="note sample2">Trage de mâner. Pagina de manual e un exemplu scris de echipă.</p>
+     </div>
+    </header>
+    <section class="card">
+      <p class="profline" id="upProf" style="margin:0"></p>
+      <label class="drop" for="file"><span class="big" aria-hidden="true" id="dropIco">⇪</span><canvas id="dropPrev" hidden aria-hidden="true"></canvas><b id="dropTitle">Trage fișierul aici sau apasă pentru a-l alege</b><span class="note" id="dropSub">PDF, JPG sau PNG</span></label>
+      <input type="file" id="file" accept=".pdf,image/*" multiple class="sr">
+      <div class="row"><p id="fileInfo" class="note" aria-live="polite" style="margin:0">Niciun fișier ales.</p><button class="tool" id="clearFile" hidden>✕ Șterge fișierul ales</button></div>
+      <div class="row"><button class="tool primary" id="process" disabled>Creează PDF-ul adaptat</button></div>
+      <label class="row" for="figOn"><input type="checkbox" id="figOn" checked> Scrie text alternativ pentru imagini, scheme și grafice (folosește Claude din contul tău, o cerere pe pagină)</label>
+      <div class="bar" aria-hidden="true"><div id="barIn"></div></div>
+      <p id="ocrMsg" aria-live="polite">OCR în limba română, direct în browser. Prima rulare încarcă limba română (1,6 MB). Un PDF e citit până la 10 pagini.</p>
+      <button class="tool primary" id="openNew" hidden>⬇ Descarcă PDF-ul adaptat</button>
+    </section>
+    <h2 class="h2">PDF-ul adaptat</h2>
+    <section class="card" id="pdfEmpty">
+      <p class="note" style="margin:0">Aici apare al doilea PDF, cu textul refăcut pentru afecțiunile din profilul tău de vedere, după ce încarci un fișier.</p>
+    </section>
+    <section class="card" id="pdfCur" hidden>
+      <div class="eyebrow"><span class="tag ok">Gata</span><span id="pdfFrom"></span></div>
+      <h2 class="h2" id="pdfName"></h2>
+      <p class="profline" id="pdfMeta" style="margin:0"></p>
+      <div class="row"><button class="tool primary" id="pdfView">Vezi PDF-ul în aplicație</button><button class="tool" id="audPlay">▶ Ascultă lecția</button><button class="tool" id="pdfDl">⬇ Descarcă PDF-ul adaptat</button><button class="tool" id="pdfRedo">Refă-l cu profilul actual</button></div>
+      <p class="note" id="pdfMsg2" aria-live="polite"></p>
+      <div class="cmp">
+        <div class="pane"><h3>Înainte · originalul tău</h3><img id="origImg" alt="Prima pagină din fișierul original"></div>
+        <div class="pane"><h3 id="pvLbl">După · PDF adaptat</h3><canvas id="pv" role="img" aria-label="Previzualizarea paginii din PDF-ul adaptat"></canvas>
+          <div class="row" style="margin-top:10px"><button class="tool" id="pvPrev">← Pagina anterioară</button><button class="tool" id="pvNext">Pagina următoare →</button></div></div>
+      </div>
+    </section>
+    <section class="card" id="pdfAll" hidden>
+      <h2 class="h2">Toate PDF-urile adaptate</h2>
+      <ul class="alist" id="pdfList"></ul>
+      <p class="note">PDF-urile rămân aici cât timp pagina e deschisă. Descarcă-le ca să le păstrezi.</p>
+    </section>
+   </div>
+
+   <div class="view" id="v-lib" hidden>
+    <header><h1>Biblioteca</h1><p class="lead">Lecțiile tale procesate. Alege una ca să o citești sau să o asculți.</p></header>
+    <div class="grid3" id="libList"></div>
+   </div>
+
+   <div class="view" id="v-audio" hidden>
+    <header><h1>Versiune audio</h1><p class="lead">Ascultă lecțiile cu vocea în limba română a dispozitivului tău.</p></header>
+    <section class="card">
+      <label class="row" for="rate">Viteza vocii <input type="range" id="rate" min="0.6" max="1.6" step="0.1" value="0.95"><output id="rateOut">0,95×</output></label>
+      <ul class="alist" id="audioList"></ul>
+      <p class="note" id="audioMsg" aria-live="polite"></p>
+    </section>
+   </div>
+
+   <div class="view" id="v-prof" hidden>
+    <header><h1>Mod profesor</h1><p class="lead">Verifică fiecare descriere generată de AI înainte ca elevul s-o primească: o aprobi sau o corectezi. Descrierile la care AI-ul n-a putut citi etichetele sunt marcate cu avertisment.</p></header>
+    <section class="card">
+      <h2 class="h3t">Sursa și marcajele AI</h2>
+      <dl class="trmeta" id="trMeta"><dt>Lecția</dt><dd>Creează întâi un PDF adaptat ca să vezi sursa și marcajele AI.</dd></dl>
+    </section>
+    <section class="card">
+      <h2 class="h3t">Descrieri de imagini și formule</h2>
+      <p class="note" id="trInfo" style="margin:0">Creează întâi un PDF adaptat ca să vezi descrierile.</p>
+      <div id="figRev" class="figrev"></div>
+      <div class="row"><button class="tool primary" id="trRebuild" hidden>Refă PDF-ul cu descrierile aprobate</button></div>
+      <p class="note" id="trMsg" aria-live="polite"></p>
+    </section>
+    <section class="card">
+      <h2 class="h3t">Test de diacritice</h2>
+      <p class="note" style="margin:0">Lipește textul corect, transcris de mână, și textul obținut de aplicație pentru aceeași pagină. Numărăm câte ă, â, î, ș, ț lipsesc sau sunt greșite.</p>
+      <div class="two"><label for="diaRef">Text corect<textarea id="diaRef" rows="6"></textarea></label><label for="diaHyp">Text obținut<textarea id="diaHyp" rows="6"></textarea></label></div>
+      <div class="row"><button class="tool" id="diaFill">Pune textul ultimului PDF</button><button class="tool primary" id="diaGo">Calculează eroarea</button></div>
+      <p id="diaOut" class="diaout" role="status"></p>
+    </section>
+   </div>
+
+   <div class="view" id="v-verif" hidden>
+    <header><h1>Verificare</h1><p class="lead">Cele trei măsurători cerute de temă, făcute pe PDF-ul adaptat curent. Rezultatele se adună jos, gata de pus în prezentare.</p></header>
+    <p class="note" id="vfDoc" style="margin:0">Creează întâi un PDF adaptat. Testele se fac pe el.</p>
+    <section class="card" aria-labelledby="vf1">
+      <h2 class="h3t" id="vf1">1. Eroarea la diacritice pe 2 pagini verificate manual</h2>
+      <p class="note" style="margin:0">Pentru fiecare pagină: alege pagina, transcrie de mână textul corect, pune textul obținut de aplicație și calculează. Numărăm câte ă, â, î, ș, ț lipsesc sau sunt greșite.</p>
+      <div class="vfpages">
+       <div class="vfp" data-n="1"><b>Pagina verificată 1</b><label>Pagina din fișier <select class="vfSel"></select></label><label>Text corect (transcris de mână)<textarea class="vfRef" rows="6"></textarea></label><label>Text obținut de aplicație<textarea class="vfHyp" rows="6"></textarea></label><div class="row"><button class="tool vfFill">Pune textul obținut</button></div><p class="vfRes" role="status"></p></div>
+       <div class="vfp" data-n="2"><b>Pagina verificată 2</b><label>Pagina din fișier <select class="vfSel"></select></label><label>Text corect (transcris de mână)<textarea class="vfRef" rows="6"></textarea></label><label>Text obținut de aplicație<textarea class="vfHyp" rows="6"></textarea></label><div class="row"><button class="tool vfFill">Pune textul obținut</button></div><p class="vfRes" role="status"></p></div>
+      </div>
+      <div class="row"><button class="tool primary" id="vfDiaGo">Calculează eroarea pe cele 2 pagini</button></div>
+      <p class="diaout" id="vfDiaOut" role="status"></p>
+    </section>
+    <section class="card" aria-labelledby="vf2">
+      <h2 class="h3t" id="vf2">2. Ordinea de citire pe paginile cu două coloane</h2>
+      <p class="note" style="margin:0">Pentru fiecare pagină: compară originalul cu ordinea în care Adapti citește textul. Bifează „două coloane” la paginile care au două coloane, apoi marchează corect sau greșit.</p>
+      <div id="roList" class="rolist"></div>
+      <p class="diaout" id="roOut" role="status"></p>
+    </section>
+    <section class="card" aria-labelledby="vf3">
+      <h2 class="h3t" id="vf3">3. Test de utilizare cu ecranul stins</h2>
+      <p class="note" style="margin:0">Scrie 5 întrebări despre lecție. Participantul ascultă lecția cu ecranul stins (cu NVDA sau cu „Ascultă”), apoi îi citești întrebările și marchezi fiecare răspuns.</p>
+      <ol class="qlist" id="qList"></ol>
+      <div class="row"><button class="tool" id="vfListen">▶ Ascultă lecția</button><button class="tool primary" id="vfDark">Stinge ecranul</button></div>
+      <p class="diaout" id="qOut" role="status"></p>
+    </section>
+    <section class="card" aria-labelledby="vf5">
+      <h2 class="h3t" id="vf5">Cazuri de eșec de arătat</h2>
+      <p class="note" style="margin:0">Tema cere să arătăm deschis unde greșește aplicația. Iată cele trei cazuri, ce face Adapti în fiecare și ce puteți arăta juriului.</p>
+      <div class="fcgrid">
+       <div class="fc"><b>Diagramă cu descriere greșită sau inventată</b>
+        <p><span class="fct">Ce face Adapti:</span> textul alternativ e scris de Claude. Dacă etichetele nu se pot citi, Claude e instruit să scrie „[ilizibil]” și să marcheze descrierea ca nesigură, în loc să inventeze. În PDF apare „[!] De verificat de profesor”, cu bară punctată, iar vocea spune „Descrierea trebuie verificată de profesor”.</p>
+        <p><span class="fct">Ce rămâne riscant:</span> o descriere poate fi greșită fără să fie marcată. De aceea fiecare descriere poartă eticheta „generat cu AI” până o aprobă profesorul din Mod profesor.</p>
+        <p><span class="fct">Ce arătați:</span> o diagramă cu etichete mici sau neclare, marcajul de avertisment, apoi corectarea și aprobarea ei din Mod profesor.</p></div>
+       <div class="fc"><b>Tabel citit pe coloanele greșite</b>
+        <p><span class="fct">Ce face Adapti:</span> tabelele sunt extrase de Claude celulă cu celulă și citite rând cu rând, fiecare celulă cu capul ei de coloană („Data: 1859 · Eveniment: …”). În versiunea text sunt tabele adevărate, pe care NVDA le citește ca tabel.</p>
+        <p><span class="fct">Ce rămâne riscant:</span> fără Claude, tabelele rămân text obișnuit, cu celulele una după alta. La celulele unite sau la tabelele foarte dense, Claude poate muta o valoare în coloana greșită. Tabelele poartă eticheta „extras cu AI” până le aprobă profesorul.</p>
+        <p><span class="fct">Ce arătați:</span> o pagină de manual cu un tabel, comparată la testul 2 cu ordinea în care o citește Adapti, și marcată „Greșită”, dacă așa iese.</p></div>
+       <div class="fc"><b>Formulă redată greșit</b>
+        <p><span class="fct">Ce face Adapti:</span> formulele pe un rând sunt recunoscute și citite în cuvinte, cu sau fără AI („x la pătrat plus 2x minus 3 egal cu 0”). Cu Claude pornit, formulele din imagine primesc formula și citirea lui Claude.</p>
+        <p><span class="fct">Ce rămâne riscant:</span> formulele pe mai multe rânduri (fracții cu linie de fracție, sisteme, matrice) se pot strica la OCR. Citirea automată spune „2x” cum e scris, nu „2 ori x”.</p>
+        <p><span class="fct">Ce arătați:</span> o fracție scrisă pe două rânduri, cum iese, și corectarea ei din Mod profesor.</p></div>
+      </div>
+      <h3 class="h3t" style="font-size:18px;margin-top:14px">În documentul curent</h3>
+      <ul class="fclist" id="fcList"><li>Creează un PDF adaptat ca să vezi elementele marcate pentru verificare.</li></ul>
+    </section>
+    <section class="card" aria-labelledby="vf6">
+      <h2 class="h3t" id="vf6">Resurse folosite</h2>
+      <dl class="trmeta">
+       <dt>Tesseract, limba română</dt><dd>OCR-ul rulează în browser cu Tesseract.js 5 și modelul pentru limba română (ron). PDF-urile cu text digital sunt citite direct, fără OCR. ș și ț cu sedilă sunt corectate la forma cu virgulă, iar cuvintele lipite sau rupte sunt reparate cu un dicționar românesc de 50.000 de cuvinte. <a href="https://github.com/naptha/tesseract.js">tesseract.js</a></dd>
+       <dt>Ghidul WCAG pentru text alternativ</dt><dd>Textul alternativ urmează ghidul W3C: o propoziție scurtă despre informația pe care o aduce imaginea, descriere detaliată pentru diagrame și grafice, nimic transmis doar prin culoare, iar imaginile decorative nu primesc text. <a href="https://www.w3.org/WAI/tutorials/images/">W3C, tutorialul despre imagini</a></dd>
+       <dt>NVDA, cititor de ecran gratuit</dt><dd>„Vezi PDF-ul în aplicație” are o versiune text cu titluri și liste reale, pe care NVDA o citește implicit (titlurile se parcurg cu tasta H). PDF-ul are semne de carte pentru titluri. <a href="https://www.nvaccess.org/download/">nvaccess.org</a></dd>
+       <dt>Date de test sugerate</dt><dd>Trei capitole de pe manuale.edu.ro: unul cu mult text (istorie), unul cu diagrame (biologie), unul cu formule (matematică sau fizică), plus pagini fotografiate cu telefonul, cu umbre și înclinate. <a href="https://manuale.edu.ro">manuale.edu.ro</a></dd>
+       <dt>Extensie opțională</dt><dd>Exportul în PDF etichetat sau în Braille nu e făcut încă. PDF-ul generat nu e etichetat, iar pentru NVDA structura completă e în versiunea text din aplicație.</dd>
+      </dl>
+    </section>
+    <section class="card" aria-labelledby="vf4">
+      <h2 class="h3t" id="vf4">Rezultate pentru prezentare</h2>
+      <p class="vfsum" id="vfSum">Încă nu ai rezultate.</p>
+      <div class="row"><button class="tool primary" id="vfCopy">Copiază rezultatele</button><button class="tool" id="vfReset">Șterge rezultatele</button></div>
+      <p class="note" id="vfMsg" aria-live="polite"></p>
+    </section>
+   </div>
+
+   <div class="view" id="v-vedere" hidden>
+    <header><h1>Ce problemă de vedere ai?</h1><p class="lead">Bifează una sau mai multe afecțiuni și completează detaliile. PDF-ul se reface după ele: mărime, spațiere, contrast, coloană. Imaginile de pe carduri arată aproximativ cum se poate vedea o pagină. Aplicația nu tratează afecțiunea, adaptează lecția pentru ea.</p></header>
+    <div class="grid2">
+      <section class="card cond" data-c="orb"><div class="sim s-orb" aria-hidden="true"><span class="pn">1</span><span class="w"><i style="height:14px"></i><i style="height:28px"></i><i style="height:20px"></i><i style="height:40px"></i><i style="height:24px"></i><i style="height:34px"></i><i style="height:18px"></i><i style="height:26px"></i></span></div>
+        <label class="row" for="c-orb"><input type="checkbox" id="c-orb"><b>Nevăzător (cecitate)</b></label>
+        <p class="note">Totul citit cu voce tare, sunete-ghid</p>
+        <div class="opts">
+          <label class="row" for="orb-auto"><input type="checkbox" id="orb-auto"> Citește automat lecția când e gata</label>
+        </div>
+        <p class="does">Lecția e citită bloc cu bloc, cu un sunet scurt înaintea fiecărui titlu, listă, imagine sau formulă. Te muți cu J (înainte) și K (înapoi). Vocea și viteza se aleg din „Aspectul textului”. NVDA citește în continuare versiunea text cu titluri.</p>
+      </section>
+      <section class="card cond" data-c="ref"><div class="sim s-ref" aria-hidden="true"><span class="pn">2</span><p>Celula este unitatea de bază a vieții. Plantele sunt alcătuite din celule vegetale.</p></div>
+        <label class="row" for="c-ref"><input type="checkbox" id="c-ref"><b>Vicii de refracție</b></label>
+        <p class="note">Font mare, text care se reașază</p>
+        <div class="opts">
+          <label class="row" for="ref-tip">Tip <select id="ref-tip"><option value="miopie">Miopie</option><option value="hipermetropie">Hipermetropie</option><option value="astigmatism">Astigmatism</option></select></label>
+          <label class="row" for="ref-size">Mărimea textului <input type="range" id="ref-size" min="1.5" max="2.4" step="0.1"> <span>18–29 pt</span></label>
+        </div>
+        <p class="does">În PDF: tipar mare de minimum 18 pt (20 pt la hipermetropie), literă fără serife, aliniat la stânga, spațiere generoasă, textul rearanjat pe pagini, deci fără zoom.</p>
+      </section>
+      <section class="card cond" data-c="dal"><div class="sim s-dal" aria-hidden="true"><span class="pn">3</span><i>A</i><i>B</i><i>C</i></div>
+        <label class="row" for="c-dal"><input type="checkbox" id="c-dal"><b>Daltonism</b></label>
+        <p class="note">Nimic transmis doar prin culoare</p>
+        <div class="opts">
+          <label class="row" for="dal-tip">Ce culori confunzi <select id="dal-tip"><option value="rg">Roșu și verde</option><option value="tri">Albastru și galben</option><option value="mono">Nu văd culorile</option></select></label>
+        </div>
+        <p class="does">În PDF: marcaje text și chenare diferite în loc de culori, iar culorile din diagrame sunt spuse explicit în textul alternativ.</p>
+      </section>
+      <section class="card cond" data-c="amb"><div class="sim s-amb" aria-hidden="true"><span class="pn">4</span><p>Celula este unitatea de bază a vieții. Plantele sunt alcătuite din celule vegetale.</p></div>
+        <label class="row" for="c-amb"><input type="checkbox" id="c-amb"><b>Ambliopie / strabism</b></label>
+        <p class="note">Riglă de citire, pauze, audio</p>
+        <div class="opts">
+          <label class="row" for="amb-len">Lungimea rândului <select id="amb-len"><option value="scurt">Scurt (cam 40 de caractere)</option><option value="mediu">Mediu (cam 55 de caractere)</option></select></label>
+          <label class="row" for="amb-spacing">Spațiul dintre litere <select id="amb-spacing"><option value="normala">Puțin mărit</option><option value="mare">Mărit</option><option value="foarte">Foarte mărit</option></select></label>
+          <label class="row" for="amb-pause">Pauză marcată în PDF la fiecare <select id="amb-pause"><option value="5">5 minute</option><option value="10">10 minute</option><option value="15">15 minute</option></select></label>
+          <label class="row" for="amb-ruler"><input type="checkbox" id="amb-ruler"> Linie-ghid sub fiecare rând</label>
+        </div>
+        <p class="does">În PDF: rânduri scurte, spațiu mai mare între litere și cuvinte, spațiu mare între rânduri și o linie fină sub fiecare rând.</p>
+      </section>
+      <section class="card cond" data-c="gla"><div class="sim s-gla" aria-hidden="true"><span class="pn">5</span><p>Celula este unitatea de bază a vieții. Plantele sunt alcătuite din celule vegetale.</p></div>
+        <label class="row" for="c-gla"><input type="checkbox" id="c-gla"><b>Glaucom</b></label>
+        <p class="note">O coloană îngustă, cuprins la început</p>
+        <div class="opts">
+          <label class="row" for="gla-camp">Câmpul vizual <select id="gla-camp"><option value="usor">Ușor îngustat</option><option value="moderat">Moderat îngustat</option><option value="sever">Foarte îngust</option></select></label>
+        </div>
+        <p class="does">În PDF: o singură coloană îngustă, centrată, cuprins la început, contrast maxim. Textul nu e mărit la maximum, ca să încapă destule cuvinte în câmpul vizual.</p>
+      </section>
+      <section class="card cond" data-c="cat"><div class="sim s-cat" aria-hidden="true"><span class="pn">6</span><p>Celula este unitatea de bază a vieții. Plantele sunt alcătuite din celule vegetale.</p></div>
+        <label class="row" for="c-cat"><input type="checkbox" id="c-cat"><b>Cataractă</b></label>
+        <p class="note">Temă întunecată, alb stins, text mare</p>
+        <div class="opts">
+          <label class="row" for="cat-fond">Fundalul paginii <select id="cat-fond"><option value="inchis">Închis, cu text alb stins</option><option value="crem">Crem deschis, cu text închis</option></select></label>
+          <label class="row" for="cat-contrast">Contrastul <select id="cat-contrast"><option value="mare">Mare</option><option value="maxim">Maxim</option></select></label>
+          <label class="row" for="cat-bold"><input type="checkbox" id="cat-bold"> Litere mai groase</label>
+        </div>
+        <p class="does">În PDF: contrast mare, fundal fără alb pur ca să nu orbească, minimum 18 pt.</p>
+      </section>
+      <section class="card cond" data-c="sta"><div class="sim s-sta" aria-hidden="true"><span class="pn">7</span><p>Celula este unitatea de bază a vieții. Plantele sunt alcătuite din celule vegetale.</p></div>
+        <label class="row" for="c-sta"><input type="checkbox" id="c-sta"><b>Stargardt / degenerescență maculară</b></label>
+        <p class="note">Text uriaș, ghid de rând, audio</p>
+        <div class="opts">
+          <label class="row" for="sta-size">Mărimea textului <select id="sta-size"><option value="24">24 pt</option><option value="28">28 pt</option><option value="32">32 pt</option></select></label>
+        </div>
+        <p class="does">Centrul câmpului vizual lipsește, deci literele mici cad în pata oarbă. În PDF: text foarte mare, rânduri scurte, linie-ghid sub fiecare rând, contrast maxim. Versiunea audio ajută la textele lungi.</p>
+      </section>
+      <section class="card cond" data-c="ret"><div class="sim s-ret" aria-hidden="true"><span class="pn">8</span><p>Celula este unitatea de bază a vieții. Plantele sunt alcătuite din celule vegetale.</p></div>
+        <label class="row" for="c-ret"><input type="checkbox" id="c-ret"><b>Retinopatie diabetică</b></label>
+        <p class="note">Text mare și audio</p>
+        <div class="opts">
+          <label class="row" for="ret-size">Mărimea textului <select id="ret-size"><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+        </div>
+        <p class="does">Pete împrăștiate în câmpul vizual și vedere care variază de la o zi la alta. În PDF: text mare, contrast maxim, spațiu generos între rânduri. Versiunea audio rămâne la îndemână când vederea e slabă.</p>
+      </section>
+    </div>
+
+<section class="card">
+      <div class="row"><button class="tool" id="resetP">Șterge profilul</button></div>
+      <p class="note" id="vedMsg" aria-live="polite"></p>
+    </section>
+   </div>
+
+      <div class="view" id="v-text" hidden>
+    <header><h1>Cum arată textul</h1><p class="lead">Alege culorile, mărimea și spațierea textului. Setările se aplică peste profilul de vedere, în PDF-ul adaptat și în vizualizarea din aplicație. Rămân doar pe acest dispozitiv.</p></header>
+    <div class="tset">
+     <section class="card">
+      <h2 class="h3t" id="tc-h">Culori</h2>
+      <div class="swatches" role="radiogroup" aria-labelledby="tc-h">
+       <label class="sw"><input type="radio" name="tcolor" value="auto"><i style="background:#000;color:#FFE680;box-shadow:inset 0 0 0 2px #FFE680">Aa</i>După profil</label>
+       <label class="sw"><input type="radio" name="tcolor" value="gb"><i style="background:#000;color:#FFE680">Aa</i>Galben pe negru</label>
+       <label class="sw"><input type="radio" name="tcolor" value="wb"><i style="background:#000;color:#fff">Aa</i>Alb pe negru</label>
+       <label class="sw"><input type="radio" name="tcolor" value="soft"><i style="background:#1c1c1e;color:#ddd8cb">Aa</i>Alb stins</label>
+       <label class="sw"><input type="radio" name="tcolor" value="bw"><i style="background:#fff;color:#000">Aa</i>Negru pe alb</label>
+      </div>
+      <label class="row" for="tApp"><input type="checkbox" id="tApp"> Folosește culorile și în restul aplicației</label>
+     </section>
+     <section class="card">
+      <div class="trow"><span>Mărime text</span><div class="stepper"><button class="tool" id="tMinus" aria-label="Micșorează textul">A−</button><output id="tSizeOut">Automat</output><button class="tool" id="tPlus" aria-label="Mărește textul">A+</button></div></div>
+      <label class="trow" for="tLh"><span>Spațiere rânduri</span><select id="tLh"><option value="auto">După profil</option><option value="1.5">Normală</option><option value="1.8">Mare</option><option value="2.1">Foarte mare</option></select></label>
+      <label class="trow" for="tWidth"><span>Lățime coloană</span><select id="tWidth"><option value="auto">După profil</option><option value="40">Îngustă</option><option value="55">Medie</option><option value="75">Lată</option></select></label>
+      <label class="trow" for="tLs"><span>Spațiere litere</span><select id="tLs"><option value="auto">După profil</option><option value="0.06">Mărită</option><option value="0.12">Foarte mărită</option></select></label>
+      <label class="trow" for="tRules"><span>Linie-ghid sub fiecare rând</span><input type="checkbox" id="tRules"></label>
+      <label class="trow" for="tToc"><span>Cuprins la început</span><input type="checkbox" id="tToc"></label>
+     </section>
+     <section class="card" aria-labelledby="vc-h">
+      <h2 class="h3t" id="vc-h">Citire cu voce</h2>
+      <p class="note" style="margin:0">Orice PDF adaptat are și o versiune audio: textul e citit bloc cu bloc, cu butonul „Ascultă”.</p>
+      <div class="vlist" id="voices" role="radiogroup" aria-label="Vocea"></div>
+      <p class="note" id="vNote"></p>
+      <div class="trow"><span id="rate-l">Viteza vocii</span><div class="seg" role="radiogroup" aria-labelledby="rate-l"><label><input type="radio" name="rate" value="0.8">0,8×</label><label><input type="radio" name="rate" value="1">1×</label><label><input type="radio" name="rate" value="1.2">1,2×</label><label><input type="radio" name="rate" value="1.4">1,4×</label></div></div>
+      <label class="trow" for="tEar"><span>Sunete-ghid</span><input type="checkbox" id="tEar"></label>
+      <label class="trow" for="tAuto"><span>Citește automat la deschidere</span><input type="checkbox" id="tAuto"></label>
+      <div class="row"><button class="tool" id="vTry">Ascultă o mostră</button></div>
+     </section>
+     <section class="card tprev-card" aria-label="Previzualizare">
+      <h2 class="h3t">Previzualizare</h2>
+      <div class="tprev" id="tPrev"><b>Celula vegetală</b><p>Celula este unitatea de bază a vieții. Plantele sunt alcătuite din celule vegetale, care au câteva părți pe care celulele animale nu le au.</p></div>
+      <div class="row"><button class="tool" id="tReset">Revino la setările profilului</button></div>
+      <p class="note" id="tMsg" aria-live="polite"></p>
+     </section>
+    </div>
+   </div>
+
+
+   <div class="view" id="v-set" hidden>
+    <header><h1>Setări</h1><p class="lead">Potrivește citirea după cum vezi tu cel mai bine.</p></header>
+    <section class="card setlist">
+      <label class="row" for="sFs">Mărimea textului <input type="range" id="sFs" min="0.9" max="2.2" step="0.15" value="1.05"></label>
+      <label class="row" for="sHc" hidden><input type="checkbox" id="sHc"> Contrast ridicat (galben pe negru)</label>
+      <label class="row" for="sWide"><input type="checkbox" id="sWide"> Spațiere mare între rânduri și litere</label>
+      <label class="row" for="sTheme" hidden>Temă <select id="sTheme"><option value="">Ca sistemul</option><option value="dark">Întunecată</option><option value="light">Luminoasă</option></select></label>
+    </section>
+   </div>
+  </div>
+</main>
+<footer class="foot"><div class="footin">
+  <div><span class="logo" style="cursor:default"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 34 20 6l11 28" fill="none" stroke="#FFE680" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="25" r="3.8" fill="#FFE680"/></svg>Adapti</span><p>Prototip de hackathon (WAI 2026). Textul alternativ și descrierile formulelor sunt generate de AI și marcate ca atare; profesorul le verifică. Fișierele încărcate rămân în browserul tău. Aplicația nu înlocuiește consultul medical.</p></div>
+  <div><h3>Aplicația</h3><ul><li><a href="#" data-go="upload">Încarcă PDF</a></li><li><a href="#" data-go="vedere">Profilul de vedere</a></li><li><a href="#" data-go="text">Aspectul textului</a></li><li><a href="#" data-go="prof">Mod profesor</a></li><li><a href="#" data-go="verif">Verificare</a></li></ul></div>
+  <div><h3>Resurse</h3><ul><li><a href="https://manuale.edu.ro">Manuale școlare digitale</a></li><li><a href="https://www.w3.org/WAI/tutorials/images/">WCAG: text alternativ</a></li><li><a href="https://www.brailleinstitute.org/freefont/">Fontul Atkinson Hyperlegible</a></li></ul></div>
+</div></footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vwT" hidden>
+  <div class="vwbar">
+    <div class="vwtitle"><b id="vwT">PDF adaptat</b><span class="note" id="vwInfo"></span></div>
+    <div class="row">
+      <button class="tool" id="vwOut" aria-label="Micșorează textul și paginile">−</button><output id="vwZ" class="note">100%</output><button class="tool" id="vwIn" aria-label="Mărește textul și paginile">+</button>
+      <button class="tool" id="vwPrev" aria-label="Elementul anterior (tasta K)">⏮</button><button class="tool primary" id="vwPlay">▶ Ascultă lecția</button><button class="tool" id="vwNext" aria-label="Elementul următor (tasta J)">⏭</button>
+      <button class="tool" id="vwTextBtn" aria-controls="vwTextBox">Arată textul cu titluri</button>
+      <button class="tool primary" id="vwDl">⬇ Descarcă</button>
+      <button class="tool" id="vwClose">✕ Închide</button>
+    </div>
+  </div>
+  <div class="vwbody">
+    <section id="vwTextBox" class="vwtext sr-only" aria-label="Lecția adaptată, ca text cu titluri"><div id="lamp" aria-hidden="true"></div><article id="vwText" lang="ro"></article></section>
+    <div id="vwPages"></div>
+    <p class="note" id="vwMsg" aria-live="polite"></p>
+  </div>
+</div>
+<div id="blackout" tabindex="-1" aria-label="Ecran stins pentru test. Apasă Escape pentru a reveni." hidden></div>
+<div class="toast" id="toast" role="status" hidden><b>E timpul pentru o pauză de 20 de secunde.</b><span class="note">Privește în depărtare și clipește de câteva ori. Poți continua și ascultând lecția.</span><div class="row"><button class="tool primary" id="tAudio">Continuă cu audio</button><button class="tool" id="tOk">Am făcut pauza</button></div></div>
+<script src="tess/pdf.min.js"></script>
+<script src="tess/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var ready=false;
+const DOCS={
+ ist:{stat:'8 <small>pagini · 12 titluri · 2 imagini descrise</small>',
+  checks:[['ok','Ordinea de citire pe 2 coloane: corectă pe 8/8 pagini'],['ok','Diacritice: 3 greșeli din 341 de cuvinte verificate'],['ok','Tabel citit pe rânduri, cu antet']],
+  html:`<h2>Unirea Principatelor Române (1859)</h2>
+<p>La mijlocul secolului al XIX-lea, Moldova și Țara Românească se aflau sub suzeranitate otomană. Ideea unirii a fost susținută de generația pașoptistă.</p>
+<h3>Cauzele unirii</h3>
+<ul><li>limba, credința și tradițiile comune;</li><li>interesele economice ale celor două țări;</li><li>sprijinul unor mari puteri, în special Franța.</li></ul>
+<h3>Etapele principale</h3>
+<div class="tblw"><table><caption class="note" style="text-align:left">Tabel: 3 rânduri, 2 coloane</caption><thead><tr><th scope="col">Data</th><th scope="col">Eveniment</th></tr></thead><tbody>
+<tr><td>5 ianuarie 1859</td><td>Alexandru Ioan Cuza este ales domn al Moldovei</td></tr>
+<tr><td>24 ianuarie 1859</td><td>Cuza este ales și domn al Țării Românești</td></tr>
+<tr><td>1862</td><td>Se formează un singur guvern, la București</td></tr></tbody></table></div>
+<figure><b>Descrierea imaginii</b>Portret al lui Alexandru Ioan Cuza, în uniformă militară, privind spre stânga. Fotografie alb-negru.</figure>`},
+ bio:{stat:'6 <small>pagini · 9 titluri · 4 diagrame descrise</small>',
+  checks:[['ok','Ordinea de citire: corectă pe 6/6 pagini'],['wn','Diagrama de la pagina 4: descriere incertă, de verificat de profesor'],['ok','Diacritice: 1 greșeală din 298 de cuvinte']],
+  html:`<h2>Inima și circulația sângelui</h2>
+<p>Inima este un organ muscular care pompează sângele prin vasele de sânge. Are patru camere: două atrii și două ventricule.</p>
+<figure><b>Descrierea diagramei</b>Secțiune prin inimă. Sus sunt atriile, jos ventriculele. Săgețile albastre arată sângele care intră în atriul drept; săgețile roșii arată sângele care iese din ventriculul stâng prin aortă.</figure>
+<figure class="flag"><b>De verificat · pagina 4</b>Schema circulației mici: textul etichetelor nu a putut fi citit sigur. Descrierea nu a fost generată ca să nu fie inventată.</figure>`},
+ fiz:{stat:'7 <small>pagini · 10 titluri · 5 formule descrise</small>',
+  checks:[['ok','Ordinea de citire: corectă pe 7/7 pagini'],['ok','5 formule descrise în cuvinte'],['ok','Diacritice: 2 greșeli din 276 de cuvinte']],
+  html:`<h2>Mișcarea rectilinie uniformă</h2>
+<p>Un corp are mișcare rectilinie uniformă când parcurge distanțe egale în intervale de timp egale, pe o linie dreaptă.</p>
+<div class="formula" role="group" aria-label="Formula vitezei"><b>Formulă</b><code aria-hidden="true">v = d / t</code><p>Se citește: viteza este egală cu distanța împărțită la timp.</p></div>
+<div class="formula" role="group" aria-label="Legea mișcării"><b>Formulă</b><code aria-hidden="true">x = x₀ + v · t</code><p>Se citește: poziția este egală cu poziția inițială plus viteza înmulțită cu timpul.</p></div>`}
+};
+const $=s=>document.querySelector(s), doc=$('#doc');
+const synth=window.speechSynthesis;let speaking=false;
+function show(k){const d=DOCS[k];doc.innerHTML=d.html;$('#bigstat').innerHTML=d.stat;
+ const im=$('#scanImg');if(d.img){im.src=d.img;im.hidden=false;$('#scanMock').hidden=true;$('#scap').textContent=d.scap}else{im.hidden=true;$('#scanMock').hidden=false;$('#scap').textContent='Pagina 3 din 8. Fotografiată cu telefonul, înclinată 4°, umbră pe dreapta. Corectată automat înainte de OCR.'}
+ if(ready)applyProfile();
+ $('#checks').innerHTML=d.checks.map(([t,x])=>`<li><span class="tag ${t}">${t=='ok'?'OK':'Atenție'}</span><span>${x}</span></li>`).join('');
+ document.querySelectorAll('[data-doc]').forEach(b=>b.setAttribute('aria-selected',b.dataset.doc==k));stop();}
+document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{cur=b.dataset.doc;show(cur)});
+show('ist');
+let fs=1.05,rate=.95;const setFs=v=>{fs=Math.min(2.2,Math.max(.9,v));document.documentElement.style.setProperty('--fs',fs+'rem');const r=document.getElementById('sFs');if(r)r.value=fs};
+$('#bigger').onclick=()=>setFs(fs+.15);$('#smaller').onclick=()=>setFs(fs-.15);
+const tog=(id,cls)=>{const b=$(id);b.onclick=()=>{const on=document.body.classList.toggle(cls);b.setAttribute('aria-pressed',on)}};
+tog('#hc','hc');tog('#wide','wide');
+// Taburi sus: arată doar documentul sau doar scanul
+function view(m){$('#docPane').hidden=m=='scan';$('#scanPane').hidden=m=='doc';$('.split').style.gridTemplateColumns=m=='cmp'?'':'1fr';}
+// Navigare între pagini
+const NAMES={ist:'Istorie · Unirea Principatelor',bio:'Biologie · Inima',fiz:'Fizică · Mișcarea uniformă'};
+let cur='ist';
+function go(v){stop();document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+ document.querySelectorAll('[data-go]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.go==v)||b.removeAttribute('aria-current'));
+ document.querySelectorAll('[data-go]').forEach(b=>{if(b.dataset.go==v)b.setAttribute('aria-current','page')});
+ if(v==='upload'&&PDFS.length)setTimeout(drawPage,0);if(v==='prof'&&typeof renderTeacher==='function')renderTeacher();if(v==='verif'&&typeof renderVerif==='function')renderVerif();if(v==='lib')renderLib();if(v==='audio')renderAudio();window.scrollTo(0,0);}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{go(b.dataset.go);if(b.dataset.go==='lectie')view('cmp')});
+function openDoc(k){cur=k;show(k);go('lectie')}
+function renderLib(){$('#libList').innerHTML=Object.keys(DOCS).map(k=>`<section class="card"><div class="eyebrow">${k=='bio'?'<span class="tag wn">De verificat</span>':'<span class="tag ok">Gata</span>'}</div><h2 class="h2">${NAMES[k]}</h2><div class="note">${DOCS[k].stat.replace(/<[^>]+>/g,'')}</div><button class="tool" data-open="${k}">Deschide</button></section>`).join('');
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDoc(b.dataset.open));}
+function renderAudio(){$('#audioList').innerHTML=Object.keys(DOCS).map(k=>`<li><span><b>${NAMES[k]}</b><br><span class="note">${DOCS[k].stat.replace(/<[^>]+>/g,'')}</span></span><button class="tool" data-say="${k}">▶ Ascultă</button></li>`).join('');
+ document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{const was=speaking;stop();if(was&&b.dataset.playing){delete b.dataset.playing;return}document.querySelectorAll('[data-say]').forEach(x=>{x.textContent='▶ Ascultă';delete x.dataset.playing});cur=b.dataset.say;show(cur);b.dataset.playing=1;b.textContent='■ Oprește';$('#audioMsg').textContent='Se citește: '+NAMES[b.dataset.say];play();});}
+$('#rate').oninput=e=>{rate=+e.target.value;$('#rateOut').textContent=rate.toFixed(2).replace('.',',')+'×'};
+// ===== Încărcare + OCR real (Tesseract.js, limba română, în browser) =====
+const abs=p=>new URL(p,location.href).href;
+const pdfjs=window.pdfjsLib||window['pdfjs-dist/build/pdf'];
+if(pdfjs)pdfjs.GlobalWorkerOptions.workerSrc=abs('tess/pdf.worker.min.js');
+const fileIn=$('#file'),drop=$('.drop');let pending=[];
+function pick(files){if(!files.length)return;pending=[...files];$('#fileInfo').textContent=pending.map(x=>x.name+' ('+Math.round(x.size/1024)+' KB)').join(', ');$('#process').disabled=false;$('#clearFile').hidden=false;dropPreview(pending[0]);}
+$('#clearFile').onclick=()=>{pending=[];fileIn.value='';$('#fileInfo').textContent='Fișierul a fost șters. Alege alt fișier.';$('#process').disabled=true;$('#clearFile').hidden=true;
+ $('#dropPrev').hidden=true;$('#dropIco').hidden=false;$('#dropIco').textContent='⇪';$('#dropTitle').textContent='Trage fișierul aici sau apasă pentru a-l alege';$('#dropSub').textContent='PDF, JPG sau PNG';setBar(0,'')};
+// Previzualizarea fișierului ales, în chenarul „Încarcă PDF”
+async function dropPreview(f){const c=$('#dropPrev'),H=260;
+ $('#dropTitle').textContent=f.name;$('#dropSub').textContent=Math.round(f.size/1024)+' KB'+(pending.length>1?' · încă '+(pending.length-1)+' fișiere':'')+' · apasă ca să alegi alt fișier';
+ try{let src,w,h;
+  if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){if(!pdfjs)throw 0;const pdf=await pdfjs.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,pg=await pdf.getPage(1),v=pg.getViewport({scale:1}),vp=pg.getViewport({scale:H*2/v.height});
+   c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;$('#dropSub').textContent=pdf.numPages+(pdf.numPages>1?' pagini · ':' pagină · ')+$('#dropSub').textContent}
+  else{const bm=await createImageBitmap(f),s=H*2/bm.height;c.width=bm.width*s;c.height=H*2;c.getContext('2d').drawImage(bm,0,0,c.width,c.height)}
+  c.style.height=H+'px';c.style.width='auto';c.hidden=false;$('#dropIco').hidden=true}
+ catch(e){c.hidden=true;$('#dropIco').hidden=false;$('#dropIco').textContent='📄'}}
+fileIn.onchange=()=>pick(fileIn.files);
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');pick(e.dataTransfer.files)};
+const setBar=(p,t)=>{$('#barIn').style.width=Math.round(p*100)+'%';if(t)$('#ocrMsg').textContent=t};
+const ST={'loading tesseract core':'Pornesc motorul OCR','loading language traineddata':'Încarc limba română','initializing api':'Pregătesc citirea','recognizing text':'Citesc textul'};
+let worker=null,pageNo='';
+async function getWorker(){if(worker)return worker;
+ worker=await Tesseract.createWorker('ron',1,{workerPath:abs('tess/worker.min.js'),corePath:abs('tess/'),langPath:abs('tess/ron.wasm?f='),cacheMethod:'none',workerBlobURL:false,
+  logger:m=>{if(m.status)setBar(m.progress||0,(ST[m.status]||m.status)+pageNo+'…')}});return worker}
+const esc=s=>s.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+// Pagini: dacă PDF-ul are strat de text (PDF digital), îl folosim direct, fără erori OCR; altfel OCR pe imagine.
+async function toCanvases(files){const out=[];
+ for(const f of files){
+  if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){if(!pdfjs)throw new Error('cititorul de PDF nu s-a încărcat');
+   const pdf=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise;
+   for(let i=1;i<=Math.min(pdf.numPages,10)&&out.length<10;i++){setBar(i/Math.min(pdf.numPages,10),'Deschid pagina '+i+' din PDF…');
+    const pg=await pdf.getPage(i),vp=pg.getViewport({scale:2.5}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;let layer=null;try{layer=await textLayer(pg)}catch(e){}out.push({c,layer})}}
+  else{const bm=await createImageBitmap(f),c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);out.push({c,layer:null})}
+  if(out.length>=10)break}
+ return out}
+// Pregătire pentru OCR: margine albă (textul lipit de margine se pierdea), mărire, tonuri de gri cu contrast întins
+function prep(src){const sc=src.width<2000?2000/src.width:1,pad=60,c=document.createElement('canvas');
+ c.width=Math.round(src.width*sc)+pad*2;c.height=Math.round(src.height*sc)+pad*2;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,pad,pad,c.width-pad*2,c.height-pad*2);
+ const d=x.getImageData(0,0,c.width,c.height),p=d.data,hist=new Uint32Array(256);for(let i=0;i<p.length;i+=4){const v=(.299*p[i]+.587*p[i+1]+.114*p[i+2])|0;p[i]=v;hist[v]++}
+ const tot=p.length/4;let lo=0,hi=255,acc=0;for(;lo<255;lo++){acc+=hist[lo];if(acc>tot*.01)break}acc=0;for(;hi>0;hi--){acc+=hist[hi];if(acc>tot*.05)break}
+ const k=255/Math.max(1,hi-lo);for(let i=0;i<p.length;i+=4){const v=(p[i]-lo)*k;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);c._pad=pad;return c}
+// Ordinea de citire: coloanele se deduc din marginea stângă a rândurilor (nu din centrul lor), apoi, între elementele
+// care traversează pagina (rânduri lungi, figuri late), se citește coloana stângă și apoi cea dreaptă. Figurile intră în ordine ca elemente proprii.
+function orderColumns(L,gapMode){if(!L.length)return[];const pos=L.every(l=>l.fx0!=null&&l.fy0!=null);
+ if(!pos){const g=[];let cur=null,lp;L.forEach(l=>{if(!cur||l.pi!==lp||l.fig!=null){cur=[];g.push(cur)}cur.push(l);lp=l.pi});return g}
+ const T=L.filter(l=>l.fig==null),xs=T.map(l=>l.fx0).sort((a,b)=>a-b);let split=null,bg=0;
+ for(let i=1;i<xs.length;i++){const gp=xs[i]-xs[i-1],m=(xs[i]+xs[i-1])/2;if(gp>bg&&m>.15&&m<.8){bg=gp;split=m}}
+ if(bg<.15)split=null;
+ const full=l=>l.fx0<split&&l.fx1>split+.2,colOf=l=>split==null?'x':full(l)?'f':l.fx0<split?'l':'r';
+ if(split!=null&&(T.filter(l=>colOf(l)==='l').length<2||T.filter(l=>colOf(l)==='r').length<2))split=null;
+ let out=L.slice().sort((a,b)=>a.fy0-b.fy0);
+ if(split!=null){const r=[];let Lc=[],Rc=[];const flush=()=>{r.push(...Lc,...Rc);Lc=[];Rc=[]};out.forEach(l=>{const c=colOf(l);if(c==='f'){flush();r.push(l)}else(c==='l'?Lc:Rc).push(l)});flush();out=r}
+ const hs=T.map(l=>l.fy1-l.fy0).sort((a,b)=>a-b),mh=hs[hs.length>>1]||.01,g=[];let cur=null,last=null;
+ out.forEach(l=>{const c=colOf(l),brk=!cur||l.fig!=null||last.fig!=null||c!==last.c||(l.pi!=null?l.pi!==last.pi:gapMode&&(l.fy0-last.fy1)>mh*.9);
+  if(brk){cur=[];g.push(cur)}cur.push(l);last={c,pi:l.pi,fy1:l.fy1,fig:l.fig}});return g}
+async function textLayer(pg){const vp1=pg.getViewport({scale:1}),tc=await pg.getTextContent(),items=tc.items.filter(it=>it.str&&it.str.trim());
+ if(items.map(i=>i.str).join('').length<80)return null;
+ const rows=[];items.forEach(it=>{const y=it.transform[5],h=Math.abs(it.transform[3])||it.height||10;let r=rows.find(r=>Math.abs(r.y-y)<Math.max(r.h,h)*.5);if(!r){r={y,h,items:[]};rows.push(r)}r.items.push(it);r.h=Math.max(r.h,h)});
+ const all=rows.map(r=>r.h).sort((a,b)=>a-b),mh=all[all.length>>1]||10,lines=[];
+ rows.forEach(r=>{r.items.sort((a,b)=>a.transform[4]-b.transform[4]);let seg=null,end=null;
+  const close=()=>{if(seg&&seg.t.trim())lines.push({text:seg.t.replace(/\s+/g,' ').trim(),conf:100,big:r.h>mh*1.25,fy0:1-(r.y+r.h)/vp1.height,fy1:1-r.y/vp1.height,fx0:seg.x0/vp1.width,fx1:end/vp1.width})};
+  r.items.forEach(it=>{const x=it.transform[4];if(seg&&x-end>Math.max(r.h*1.6,vp1.width*.03)){close();seg=null}
+   if(!seg)seg={t:'',x0:x};else if(x-end>r.h*.15&&!/\s$/.test(seg.t))seg.t+=' ';seg.t+=it.str;end=x+(it.width||0)});close()});
+ lines.gap=true;return lines}
+function tessParas(data,pc){const lines=[],pad=pc?pc._pad||0:0,PW=pc?pc.width-2*pad:1,PH=pc?pc.height-2*pad:1;let pi=0;
+ const mk=(text,bb,conf,p)=>({text:text.replace(/\s+/g,' ').trim(),conf,h:bb?bb.y1-bb.y0:0,pi:p,...(bb&&pc?{fx0:(bb.x0-pad)/PW,fx1:(bb.x1-pad)/PW,fy0:(bb.y0-pad)/PH,fy1:(bb.y1-pad)/PH}:{})});
+ (data.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>{pi++;(p.lines||[]).forEach(l=>{const ws=(l.words||[]).filter(w=>w.text&&w.text.trim()&&w.bbox);
+  if(pc&&ws.length>1){const gaps=[];for(let i=1;i<ws.length;i++)gaps.push(ws[i].bbox.x0-ws[i-1].bbox.x1);const mg=gaps.slice().sort((a,b)=>a-b)[gaps.length>>1]||0;
+   let s=[ws[0]];const segs=[];for(let i=1;i<ws.length;i++){if(ws[i].bbox.x0-ws[i-1].bbox.x1>Math.max(PW*.03,mg*4)){segs.push(s);s=[]}s.push(ws[i])}segs.push(s);
+   if(segs.length>1){segs.forEach((s,k)=>lines.push(mk(s.map(w=>w.text).join(' '),{x0:s[0].bbox.x0,x1:s[s.length-1].bbox.x1,y0:Math.min(...s.map(w=>w.bbox.y0)),y1:Math.max(...s.map(w=>w.bbox.y1))},s.reduce((a,w)=>a+w.confidence,0)/s.length,pi+'.'+k)));return}}
+  lines.push(mk(l.text||'',l.bbox,l.confidence,pi))})}));
+ const L=lines.filter(l=>l.text);
+ if(!L.length)return(data.text||'').split(/\n\s*\n/).flatMap((p,i)=>p.split('\n').filter(s=>s.trim()).map(t=>({text:t.trim(),conf:data.confidence||70,big:false,pi:'t'+i})));
+ const hs=L.map(l=>l.h).sort((a,b)=>a-b),mh=hs[hs.length>>1]||1;L.forEach(l=>l.big=l.h>mh*1.3);return L}
+// Post-procesare: dicționar românesc (50.000 de cuvinte) pentru cuvinte lipite / rupte
+let DICT=null;const nrm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+async function loadDict(){if(DICT)return;DICT=new Map();try{const t=await(await fetch(abs('tess/ro_50k.txt'))).text();t.split('\n').forEach((l,i)=>{const w=l.split(' ')[0];if(w){const k=nrm(w);if(!DICT.has(k))DICT.set(k,i+1)}})}catch(e){}}
+const SUF=['urilor','ului','ilor','elor','lor','ul','ua','ii','le','ea','i','e','a','u'];
+function rank(w){const k=nrm(w);if(DICT.has(k))return DICT.get(k);for(const s of SUF)if(k.length>s.length+3&&k.endsWith(s)&&DICT.has(k.slice(0,-s.length)))return DICT.get(k.slice(0,-s.length))+3000;return 0}
+const known=w=>/^\d+([.,]\d+)*$/.test(w)||rank(w)>0;
+// Cuvinte scurte permise ca bucăți la separare (altfel „Trai an”, „in sti in tarii”, „valid are”)
+const FUNC=new Set('a o e i î sa să nu si și de la in în cu pe al ai ale cel cei cea cele din au isi își ii îi le se ca ce un mai fi sau iar dar sub'.split(' ').map(nrm));
+const DERIV=/(itate|ibil|abil|iune|ment|ism|ist|are|ire|ție|tie|tor|toare|ari|ii)(a|e|i|ul|ului|ilor|lor|le)?$/i;
+function segment(tok){const n=tok.length;if(n<7||known(tok)||(n>=9&&DERIV.test(nrm(tok))))return tok;
+ const best=new Array(n+1).fill(Infinity),prev=new Array(n+1).fill(-1),cnt=new Array(n+1).fill(0);best[0]=0;
+ for(let j=1;j<=n;j++)for(let i=Math.max(0,j-22);i<j;i++){if(best[i]===Infinity||cnt[i]>=3)continue;const s=tok.slice(i,j);let c;
+  if(s.length<=3){if(s.length===1||!FUNC.has(nrm(s)))continue;c=2}
+  else{const ex=DICT.get(nrm(s)),r=ex||(s.length>=6?rank(s):0);if(!r||r>(s.length>=6?48000:20000))continue;c=Math.log(r+1)+(ex?3:6)}
+  if(best[i]+c<best[j]){best[j]=best[i]+c;prev[j]=i;cnt[j]=cnt[i]+1}}
+ if(best[n]===Infinity)return tok;const parts=[];for(let j=n;j>0;j=prev[j])parts.unshift(tok.slice(prev[j],j));
+ // se separă doar lipiri tipice de OCR: cu un cuvânt de legătură (sa, nu, cei, isi…) sau între cuvinte foarte frecvente;
+ // altfel cuvinte corecte, dar rare (aminoacid, colagenul, dreptunghi) ar fi rupte
+ const okF=parts.some(p=>p.length<=3)||parts.every(p=>(DICT.get(nrm(p))||1e9)<=1500);
+ if(parts.length>1&&okF&&parts.some(p=>p.length>=4))return parts.join(' ');
+ if(/^(\p{L})\1/iu.test(tok)){const s2=segment(tok.slice(1));if(s2!==tok.slice(1))return s2}return tok}
+// IBAN, URL, e-mail și coduri (litere+cifre) sunt protejate: nu se ating
+const PROT=/(?:https?:\/\/\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.]+|\bRO\d{2}(?:\s?[A-Z0-9]){16,26}|\b[A-Z0-9]*\d[A-Z0-9]*[A-Z][A-Z0-9]*\b|\b[A-Z]+\d[A-Z0-9]*\b)/g;
+function fixLine(s){const keep=[];
+ s=s.replace(/(https?:\/\/)["'„”“]+/gi,'$1').replace(/(www\.[^\s"”]+)["”]/g,'$1').replace(PROT,m=>{keep.push(m);return'\u0001'+(keep.length-1)+'\u0002'});
+ s=s.replace(/ş/g,'ș').replace(/Ş/g,'Ș').replace(/ţ/g,'ț').replace(/Ţ/g,'Ț').replace(/[|]/g,'I')
+  .replace(/(^|[\s(„"])ll(?=[aeiouăâî])/g,'$1Il').replace(/(\p{Ll}{3,})(\d)/gu,'$1 $2');
+ let T=s.split(' ').filter(Boolean);
+ for(let i=0;i<T.length-1;i++){const a=T[i],m=T[i+1].match(/^(\p{L}+)(.*)$/u);if(!m||!/^\p{L}+$/u.test(a))continue;const b=m[1];
+  if(((!known(a)||!known(b))&&(a+b).length>=4&&known(a+b))||(!known(b)&&a.length<=5&&(!known(a)||rank(a)>500)&&(a+b).length>=8&&DERIV.test(nrm(a+b)))){T[i]=a+b+m[2];T.splice(i+1,1);i=Math.max(-1,i-2)}}
+ s=T.map(t=>{const m=t.match(/^([^\p{L}]*)(\p{L}+)([^\p{L}]*)$/u);return m?m[1]+segment(m[2])+m[3]:t}).join(' ');
+ s=s.replace(/(\p{L}{4,}[^\n]*?)\s+[iIl]\s*:?\s*$/u,'$1');
+ return s.replace(/\u0001(\d+)\u0002/g,(m,i)=>keep[+i])}
+// Semnături, ștampile și resturi ilizibile
+function isJunk(l){const t=l.text,letters=(t.match(/\p{L}/gu)||[]).length,sym=(t.match(/[^\p{L}\d\s.,;:!?()„”"'%\-–\/@]/gu)||[]).length;
+ const words=t.match(/\p{L}{2,}/gu)||[],ratio=words.length?words.filter(known).length/words.length:0,unkLong=words.filter(x=>x.length>=6&&!known(x)).length;
+ return letters<3||sym/Math.max(1,t.length)>.15||l.conf<40||(l.conf<75&&words.length>=2&&ratio<.5)||(words.length>=3&&ratio<.3)||(l.conf<75&&words.length<=5&&unkLong>=1&&ratio<.75)
+  ||(words.length<=2&&t.length<=12&&!words.some(x=>x.length>=3&&known(x)))}
+// Titluri: doar după tipar (SECȚIUNEA 3, ERATA…), majuscule sau text mare din PDF-ul digital
+const HEADP=/^(SEC[TȚ]IUNEA|CAPITOLUL|ARTICOLUL|ARTICOL|PARTEA|ANEXA)\s+([\dIVX]+|NR\.?\s*\d+)\b/i,HEADC=/^(ERATA|REGULAMENT|ANEXA|CUPRINS)\b/;
+const BUL=/^([•·*»«▪■●◦○►\-–—]\s*|[eo°]\s+(?=\p{Lu}))/u;
+const ITEM=/^(\(?([a-h]|[ivx]{1,4})\)|[a-h]\.|[ivx]{1,4}\.)\s+/i;
+const CLAUSE=/^\d+(\.\d+)*\.?\s+\S/;
+function isHead(t,big,layer){if(HEADP.test(t)||HEADC.test(t))return true;const L=t.match(/\p{L}/gu)||[],up=L.filter(c=>c!==c.toLowerCase()).length;
+ if(L.length>=6&&t.length<=90&&up/L.length>=.8&&!/\p{Ll}$/u.test(t))return true;
+ return!!(big&&layer&&t.length<=80&&/^\p{Lu}/u.test(t)&&!/[.;,:]$/.test(t)&&!/\s\p{L}$/u.test(t))}
+// ===== Formule: recunoaștere în textul OCR și citire în cuvinte (română), fără AI =====
+const SUPMAP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','⁺':'+','⁻':'-'};
+const SUBMAP={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+const GREEK={'α':'alfa','β':'beta','γ':'gama','δ':'delta','Δ':'delta','λ':'lambda','μ':'miu','π':'pi','ρ':'ro','σ':'sigma','θ':'teta','ω':'omega','Ω':'omega','φ':'fi'};
+function normMath(s,chem){return s.replace(/[⁰¹²³⁴-⁹ⁿ⁺⁻]+/g,m=>'^'+[...m].map(c=>SUPMAP[c]).join('')).replace(/[₀-₉]+/g,m=>(chem?'':'_')+[...m].map(c=>SUBMAP[c]).join('')).replace(/−/g,'-')}
+// un rând e formulă dacă e scurt, are semne de relație/operație și aproape niciun cuvânt lung
+function isFormulaLine(t){t=t.trim();if(t.length<3||t.length>90)return false;
+ const rel=/[=≠≈≤≥<>→⇌]/.test(t),ops=(t.match(/[+×·*/^√π±∑∫²³]|\s-\s/g)||[]).length,long=(t.match(/\p{L}{4,}/gu)||[]).length,
+  chem=/\b\d*[A-Z][a-z]?\d*(?:[A-Z][a-z]?\d*)+\b/.test(t)&&/[+→⇌=]/.test(t);
+ return (rel||ops>=2||chem)&&long<=2&&/[\p{L}\d]/u.test(t)&&!/\b(si|și|este|sunt|care|pentru)\b/i.test(t)}
+function formulaToWords(src){const raw=src.replace(/[₀-₉]/g,c=>SUBMAP[c]),chem=/→|⇌/.test(raw)||/\b\d*[A-Z][a-z]?\d+[A-Z]/.test(raw);let s=' '+normMath(src,chem)+' ';
+ s=s.replace(/[αβγδΔλμπρσθωΩφ]/g,c=>' '+GREEK[c]+' ').replace(/\bm\/s\^?2\b/g,' metri pe secundă la pătrat ').replace(/\bm\/s\b/g,' metri pe secundă ').replace(/\bkm\/h\b/g,' kilometri pe oră ').replace(/\bg\/cm\^?3\b/g,' grame pe centimetru cub ')
+  .replace(/\bsin\b/g,'sinus').replace(/\bcos\b/g,'cosinus').replace(/\btg\b/g,'tangentă').replace(/\bctg\b/g,'cotangentă').replace(/\blog\b/g,'logaritm').replace(/\bln\b/g,'logaritm natural').replace(/\blim\b/g,'limita');
+ if(chem)s=s.replace(/\b(\d*)((?:[A-Z][a-z]?\d*)+)\b/g,(m,k,f)=>(k?k+' ':'')+f.replace(/([A-Z][a-z]?)(\d*)/g,(x,e,n)=>e+(n?' '+n:'')+' ').trim());
+ s=s.replace(/√\s*\(([^)]*)\)/g,' radical din ($1) ').replace(/√\s*([\w.,]+)/g,' radical din $1 ')
+  .replace(/\^\s*2\b/g,' la pătrat ').replace(/\^\s*3\b/g,' la cub ').replace(/\^\s*\(([^)]*)\)/g,' la puterea ($1) ').replace(/\^\s*(-?[\w.,]+)/g,' la puterea $1 ')
+  .replace(/_\s*(\w+)/g,' indice $1 ')
+  .replace(/≠/g,' diferit de ').replace(/≈/g,' aproximativ egal cu ').replace(/≤/g,' mai mic sau egal cu ').replace(/≥/g,' mai mare sau egal cu ')
+  .replace(/⇌/g,' formează reversibil ').replace(/→/g,chem?' formează ':' rezultă ').replace(/=/g,' egal cu ').replace(/</g,' mai mic decât ').replace(/>/g,' mai mare decât ')
+  .replace(/±/g,' plus sau minus ').replace(/\+/g,' plus ').replace(/(^|[\s(])-(?=\s*[\w(])/g,'$1 minus ').replace(/(\w|\))\s*-\s*(?=[\w(])/g,'$1 minus ')
+  .replace(/[×·*]/g,' ori ').replace(/÷/g,' împărțit la ').replace(/(\w|\))\s*\/\s*(?=[\w(])/g,'$1 supra ').replace(/(\d)\s*:\s*(\d)/g,'$1 împărțit la $2')
+  .replace(/∑/g,' suma ').replace(/∫/g,' integrala ').replace(/∞/g,' infinit ').replace(/%/g,' la sută ').replace(/°/g,' grade ')
+  .replace(/\(/g,' paranteză, ').replace(/\)/g,' , închide paranteza ');
+ return s.replace(/\s+,/g,',').replace(/\s+/g,' ').replace(/,\s*,/g,',').trim()}
+// pentru vocea care citește un paragraf: transformă doar formulele scurte din frază, restul rămâne neschimbat
+function speakable(t){return t.replace(/(?:[\p{L}\d.,]+\s*[=≠≈≤≥]\s*[^,;.!?]{1,40})/gu,m=>/[=≠≈≤≥]/.test(m)&&(m.match(/\p{L}{4,}/gu)||[]).length<=2?formulaToWords(m):m)
+ .replace(/(\d)\s*²/g,'$1 la pătrat').replace(/(\d)\s*³/g,'$1 la cub').replace(/√/g,'radical din ').replace(/π/g,'pi').replace(/±/g,'plus sau minus').replace(/×/g,' ori ')}
+// ===== Explicația formulei: ce înseamnă, nu doar cum se citește (fără AI; Claude dă o explicație cu contextul lecției când e pornit) =====
+const SYM={v:'viteza',d:'distanța',t:'timpul',F:'forța',m:'masa',a:'accelerația',E:'energia',c:'viteza luminii',P:'puterea',U:'tensiunea electrică',I:'intensitatea curentului',R:'rezistența electrică',S:'aria',r:'raza',V:'volumul',p:'presiunea',g:'accelerația gravitațională',h:'înălțimea',L:'lucrul mecanic',Q:'căldura',T:'temperatura','ρ':'densitatea','Δ':'discriminantul',G:'greutatea',N:'numărul',n:'numărul'};
+const COMP={H2O:'apă',CO2:'dioxid de carbon',O2:'oxigen',H2:'hidrogen',N2:'azot',NaCl:'clorură de sodiu',C6H12O6:'glucoză',CH4:'metan',NH3:'amoniac',HCl:'acid clorhidric',CaCO3:'carbonat de calciu',CaO:'oxid de calciu',NaOH:'hidroxid de sodiu',H2SO4:'acid sulfuric',Fe2O3:'oxid de fier',Cl2:'clor',CO:'monoxid de carbon'};
+const ELEM={H:'hidrogen',O:'oxigen',C:'carbon',N:'azot',Na:'sodiu',Cl:'clor',Fe:'fier',Ca:'calciu',S:'sulf',K:'potasiu',Mg:'magneziu',Cu:'cupru',Zn:'zinc',Al:'aluminiu',P:'fosfor'};
+const ORD=['','întâi','al doilea','al treilea','al patrulea'];
+function explainFormula(src,ctx){const raw=src.replace(/[₀-₉]/g,c=>SUBMAP[c]).replace(/[⁰¹²³⁴-⁹]/g,c=>'^'+SUPMAP[c]).replace(/−/g,'-').trim(),cx=nrm(ctx||'');
+ const isMath=/(?<![\p{L}])[xy](?![\p{L}])/u.test(raw),named=v=>{const m=SYM[v];return m&&!isMath&&cx.includes(nrm(m).slice(0,Math.min(5,nrm(m).length)))?`${v} (${m})`:v},list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' și '+a[a.length-1];
+ // reacție chimică
+ if(/→|⇌|->/.test(raw)||(/=/.test(raw)&&/[A-Z][a-z]?\d*[A-Z]/.test(raw)&&!/[a-z]\s*=/.test(raw))){
+  const [L,R]=raw.split(/→|⇌|->|=/).map(x=>x.split('+').map(t=>t.trim()).filter(Boolean));if(!R)return'';
+  const term=t=>{const m=t.match(/^(\d*)\s*([A-Za-z0-9()]+)$/);if(!m)return t;const k=+m[1]||1,f=m[2],nm=COMP[f]||('substanța formată din '+list([...new Set((f.match(/[A-Z][a-z]?/g)||[]).map(e=>ELEM[e]||e))]));
+   return(k===1?'o moleculă de ':k+' molecule de ')+nm+' ('+f+')'};
+  return `Reacție chimică: ${list(L.map(term))} ${/⇌/.test(raw)?'formează, reversibil,':'se combină și formează'} ${list(R.map(term))}. Numărul de atomi din fiecare element este același în stânga și în dreapta săgeții.`}
+ const parts=raw.split(/=|≤|≥|<|>/);if(parts.length<2)return'';
+ const [lhs,rhs]=[parts[0].trim(),parts.slice(1).join('=').trim()],vars=s=>[...new Set((s.replace(/\b(sin|cos|tg|ctg|log|ln|lim)\b/g,' ').match(/(?<![\p{L}])[\p{L}](?![\p{L}])/gu)||[]).filter(v=>v!=='π'))];
+ const lv=vars(lhs),rv=vars(rhs),onlyNum=!lv.length&&!rv.length,out=[];
+ if(onlyNum)return`Este un calcul cu numere: rezultatul este ${rhs}.`+(/√/.test(raw)?' Radicalul unui număr este numărul care, înmulțit cu el însuși, dă numărul de sub radical.':'');
+ if(/^a\s*\^2\s*\+\s*b\s*\^2$/.test(lhs.replace(/\s/g,' ').trim())&&/^c\s*\^2$/.test(rhs.trim()))return'Este teorema lui Pitagora: într-un triunghi dreptunghic, pătratul ipotenuzei (c) este egal cu suma pătratelor catetelor (a și b).';
+ if(/±/.test(raw)&&/√/.test(raw)&&/a/.test(rhs))return'Este formula soluțiilor ecuației de gradul al doilea a·x² + b·x + c = 0. Δ (discriminantul) se calculează ca b² − 4·a·c. Dacă Δ este pozitiv, ecuația are două soluții; dacă Δ este 0, are o singură soluție; dacă Δ este negativ, nu are soluții reale.';
+ if(/^0$/.test(rhs)&&lv.length){const x=lv.includes('x')?'x':lv[0],pw=[...lhs.matchAll(new RegExp(x+'\\s*\\^\\s*(\\d)','g'))].map(m=>+m[1]),deg=Math.max(1,...pw);
+  out.push(`Este o ecuație de gradul ${ORD[deg]||deg} cu necunoscuta ${x}: se caută valorile lui ${x} pentru care expresia din stânga devine 0.`);if(deg===2)out.push('O astfel de ecuație poate avea cel mult două soluții.')}
+ else if(lv.length===1&&lhs.replace(/[\s_\d]/g,'').length<=2&&rv.length){const y=lv[0];out.push(`Formula arată cum se calculează ${named(y)} din ${list(rv.map(named))}.`);
+  const fr=rhs.match(/^\(?\s*([\p{L}\d·×* ]+?)\s*\)?\s*\/\s*\(?\s*([\p{L}\d·×* ]+?)\s*\)?$/u);
+  if(fr){const up=vars(fr[1]),dn=vars(fr[2]);if(up.length&&dn.length)out.push(`${y} crește când ${list(up)} crește și scade când ${list(dn)} crește.`)}
+  else if(/[·×*]/.test(rhs)&&!/[+\-/^]/.test(rhs))out.push(`${y} este un produs: dacă una dintre mărimi se dublează, se dublează și ${y}.`);
+  const sq=[...rhs.matchAll(/([\p{L}])\s*\^\s*2/gu)].map(m=>m[1]);if(sq.length)out.push(`${sq[0]} la pătrat înseamnă ${sq[0]} înmulțit cu el însuși, deci dacă ${sq[0]} se dublează, ${y} devine de patru ori mai mare.`);
+  if(/π/.test(rhs))out.push('π (pi) este un număr fix, aproximativ 3,14.')}
+ else out.push(`Este o relație între ${list([...new Set([...lv,...rv])].map(named))}: ce e în stânga semnului este egal cu ce e în dreapta.`);
+ if(/√/.test(raw))out.push('Radicalul unui număr este numărul care, înmulțit cu el însuși, dă numărul de sub radical.');
+ return out.join(' ')}
+// date personale: e-mail, telefon, CNP
+const PIIRX=/[\w.+-]+@[\w-]+\.[\w.]+|(?:\+?40|\b0)7\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b|\b[1-8]\d{12}\b/g;
+function structure(pages,figPages){figPages=figPages||[];const B=[];let open=null,junk=false,all='',raw='',pii=0;
+ const add=(k,t)=>{open={k,t};B.push(open);junk=false};
+ const join=(a,b)=>/-$/.test(a)&&/^\p{Ll}/u.test(b)?a.slice(0,-1)+b:a+' '+b;
+ let junkRun=0;
+ pages.forEach((lines,pgi)=>{const figs=figPages[pgi]||[],pageCtx=lines.map(l=>l.text||'').join(' ');
+  // figura intră în text înaintea primului rând de sub ea; rândurile din interiorul ei (etichete) sunt omise
+  const inFig=l=>{const cx=(l.fx0+l.fx1)/2,cy=(l.fy0+l.fy1)/2;return figs.some(f=>cx>f.caseta[0]-.01&&cx<f.caseta[2]+.01&&cy>f.caseta[1]-.01&&cy<f.caseta[3]+.01)};
+  // etichetele din figuri sunt scoase din text; figurile intră în ordinea de citire ca elemente proprii, în coloana lor
+  const L=lines.filter(l=>!(l.fy0!=null&&figs.length&&inFig(l)));
+  figs.forEach(f=>L.push({fig:f.fid,fx0:f.caseta[0],fx1:f.caseta[2],fy0:f.caseta[1],fy1:f.caseta[3]}));
+  orderColumns(L,!!lines.gap).forEach(P=>{if(P[0].fig!=null){B.push({k:'fig',fid:P[0].fig});open=null;junk=false;junkRun=0;return}
+  let paraStart=true;
+  P.forEach(l=>{const lt=l.text.trim(),hp=HEADP.test(lt)||HEADC.test(lt);
+   // formulele recunoscute în text (fără AI) devin blocuri proprii, cu citirea în cuvinte; altfel filtrul de text ilizibil le-ar șterge
+   if(isFormulaLine(lt)){const fid=FIGS.length;FIGS.push({kind:'formula',tip:'formulă',formula:lt,citire:formulaToWords(lt),explicatie:explainFormula(lt,pageCtx),decorativ:false,auto:true});B.push({k:'fig',fid});open=null;junk=false;junkRun=0;all+=lt+'\n';return}
+   // un singur rând ilizibil e omis în tăcere; o zonă (2+ rânduri) primește un singur marcaj
+   if(!hp&&isJunk(l)){junkRun++;if(junkRun===2&&!junk){B.push({k:'junk',t:'[fragment ilizibil (semnătură, ștampilă sau etichetă din imagine), omis]'});junk=true}open=null;return}
+   junkRun=0;
+   raw+=lt+'\n';let t=fixLine(lt).replace(/^([A-Za-z])([A-Za-z])\.\s/,(m,a,b)=>a.toLowerCase()===b.toLowerCase()?b.toLowerCase()+'. ':m);t=t.replace(PIIRX,()=>{pii++;return'[date personale eliminate]'});all+=t+'\n';
+   const lone=P.length===1&&t.split(/\s+/).length<=4&&/^\p{Lu}/u.test(t)&&/[^.]\.$/.test(t)&&!/^\d/.test(t),first=!B.some(b=>b.k!=='fig'&&b.k!=='junk')&&t.length<=100&&!/[.,;:]$/.test(t);
+   if(lone)t=t.slice(0,-1);
+   if(isHead(t,l.big,l.conf===100)||lone||first){if(open&&open.k==='h'&&!paraStart)open.t+=' '+t;else add('h',t)}
+   else if(BUL.test(t))add('li',t.replace(BUL,''));
+   else if(ITEM.test(t))add('li',t);
+   else if(/^[eo]\s+\p{Ll}/u.test(t)&&open&&(open.k==='li'||/:$/.test(open.t)))add('li',t.slice(2));
+   else if(CLAUSE.test(t)||paraStart&&!(open&&open.k==='li'&&/^\p{Ll}/u.test(t)))add('p',t);
+   else if(open&&open.k!=='junk'&&open.k!=='h')open.t=join(open.t,t);
+   else add('p',t);
+   paraStart=false});
+  if(open&&open.k==='h')open=null})});
+ // itemi lipiți în același rând: „…socioeconomic; e sa nu contina…”
+ const C=[];B.forEach(b=>{if(b.k==='li'||b.k==='p'){const parts=b.t.split(/;\s+(?:[eo•*»·]|-)\s+(?=\p{L})/u);
+  if(parts.length>1){C.push({k:b.k,t:parts[0]+';'});parts.slice(1).forEach((x,i)=>C.push({k:'li',t:x+(i<parts.length-2?';':'')}));return}}C.push(b)});
+ // resturi de semnătură: un singur marcaj pentru o zonă
+ const D=[];let lastJ=-1;C.forEach(b=>{if(b.k==='junk'){if(lastJ>=0&&D.slice(lastJ+1).every(x=>x.k!=='h'&&x.k!=='fig'&&(x.t||'').length<30)){D.length=lastJ+1;return}D.push(b);lastJ=D.length-1}else D.push(b)});
+ // articole modificate prin erată
+ const ei=D.findIndex(b=>b.k==='h'&&/^ERATA/i.test(b.t));
+ if(ei>0){const nums=new Set();D.slice(ei).forEach(b=>{for(const m of (b.t||'').matchAll(/(?:art\.?|articolul|punctul|pct\.?|sec[tț]iunea)\s*(\d+(?:\.\d+)+)/gi))nums.add(m[1])});
+  D.slice(0,ei).forEach(b=>{const m=(b.t||'').match(/^(\d+(?:\.\d+)+)\.?\s/);if(m&&nums.has(m[1]))b.t+=' [modificat prin erată, vezi finalul documentului]'})}
+ let html='',heads=0,inList=false;
+ D.forEach(b=>{if(b.k!=='li'&&inList){html+='</ul>';inList=false}
+  if(b.k==='fig'){html+=`<figure class="fig" data-fid="${b.fid}"></figure>`;return}
+  if(b.k==='h'){const tg=heads++?'h3':'h2';html+=`<${tg}>${esc(b.t)}</${tg}>`}
+  else if(b.k==='li'){if(!inList){html+='<ul>';inList=true}html+='<li>'+esc(b.t)+'</li>'}
+  else html+=`<p${b.k==='junk'?' class="junk"':''}>${esc(b.t)}</p>`});
+ if(inList)html+='</ul>';
+ const unk=s=>{const w=s.match(/\p{L}{2,}/gu)||[];return w.length?w.filter(x=>!known(x)).length/w.length:0};
+ const w=all.match(/\p{L}+/gu)||[];return{html:html||'<p>Nu am găsit text pe pagină.</p>',heads,words:w.length,diac:w.filter(x=>/[ăâîșț]/i.test(x)).length,unkRaw:unk(raw),unkFix:unk(all),pii}}
+// ===== Desene, scheme, grafice: Claude le găsește și le explică; aplicația le decupează =====
+const FIGS=[];
+const FIGPROMPT=`Ești specialist în accesibilitate și scrii text alternativ (alt text) după ghidul WCAG pentru o pagină dintr-o lecție școlară (de exemplu biologie), citită de elevi cu deficiențe de vedere.
+Găsește TOATE elementele vizuale: fotografii, desene, scheme, diagrame, grafice, hărți, pictograme. NU include textul obișnuit, titlurile sau tabelele formate doar din text.
+Răspunde DOAR cu JSON, în forma:
+{"figuri":[{"caseta":[x0,y0,x1,y1],"tip":"schemă","decorativ":false,"incredere":"sigur","alt":"Schemă: structura unui aminoacid și legătura dintre aminoacizi și proteină.","descriere":"..."}],"formule":[{"caseta":[x0,y0,x1,y1],"formula":"v = d / t","citire":"viteza este egală cu distanța împărțită la timp","explicatie":"Formula vitezei: v este viteza, d este distanța parcursă, t este timpul. Cu cât distanța e mai mare în același timp, cu atât viteza e mai mare."}],"tabele":[{"caseta":[x0,y0,x1,y1],"titlu":"Etapele Unirii","antet":["Data","Eveniment"],"randuri":[["5 ianuarie 1859","Cuza e ales domn al Moldovei"]]}]}
+Reguli:
+- "caseta": colțul stânga-sus și dreapta-jos ale elementului, ca fracții 0–1 din lățimea și înălțimea paginii, incluzând etichetele și legenda lui (fără legenda „Figura N.” de sub el).
+- "tip": fotografie | desen | schemă | diagramă | grafic | hartă | pictogramă.
+- "decorativ": true doar dacă elementul nu aduce informație pentru lecție (ornament, pictogramă de interfață, fundal); atunci "alt" și "descriere" sunt "".
+- "alt": text alternativ scurt, cel mult 150 de caractere, o propoziție. Începe cu tipul („Fotografie:”, „Schemă:”…). Spune ce informație transmite elementul în lecție, nu cum arată. Nu folosi „imagine cu” sau „poză cu”. Nu repeta legenda figurii.
+- "descriere": descriere detaliată, obligatorie pentru scheme, diagrame, grafice și hărți (pentru fotografii și desene simple poate fi ""). În propoziții scurte, în ordinea logică de citire (de sus în jos, de la stânga la dreapta sau pe direcția săgeților): ce părți are, toate etichetele vizibile cu textul lor exact, ce legături arată săgețile, ce codifică culorile sau formele (spune explicit, fără a te baza doar pe culoare), legenda. La grafice: titlul, axele cu unitățile, seriile, valorile importante și tendința. Încheie cu ideea principală pentru lecție.
+- Nu inventa etichete care nu se văd; dacă o etichetă nu se poate citi, scrie „[ilizibil]”.
+- "incredere": "nesigur" dacă unele etichete sunt ilizibile sau nu ești sigur ce arată elementul, altfel "sigur". Este mai bine să spui „nesigur” decât să inventezi.
+- "formule": fiecare formulă matematică, fizică sau chimică de pe pagină (inclusiv ecuații chimice), cu "caseta" ei; "formula" scrisă pe un singur rând cu caractere obișnuite (de exemplu „x^2 + 2x = 0”, „H2O”, „F = m · a”), "citire" cum se citește în cuvinte, în română, ca pentru un elev care o ascultă, "explicatie" ce înseamnă formula: ce reprezintă fiecare simbol (după lecție), ce calculează sau ce arată și cum se schimbă rezultatul, în 1–3 propoziții simple, fără să inventezi ce nu reiese din pagină. Dacă nu există formule, [].
+- Scrie în limba română, cu diacritice. - "tabele": fiecare tabel de pe pagină, cu "caseta" lui, "titlu" (sau ""), "antet" = capetele de coloană exact cum sunt scrise (sau [] dacă nu are), "randuri" = fiecare rând ca listă de celule, de sus în jos, celulele de la stânga la dreapta, cu textul exact; celulă goală = "". Celulele unite se repetă în fiecare rând pe care îl acoperă. Nu pune tabelele în "figuri".
+- Scrie în limba română, cu diacritice. Dacă pagina nu are elemente vizuale, formule sau tabele, răspunde {"figuri":[],"formule":[],"tabele":[]}.`;
+function toBlobScaled(c){const k=Math.min(1,1600/Math.max(c.width,c.height)),o=document.createElement('canvas');o.width=Math.round(c.width*k);o.height=Math.round(c.height*k);o.getContext('2d').drawImage(c,0,0,o.width,o.height);
+ return new Promise((res,rej)=>o.toBlob(b=>b?res(b):rej(new Error('imaginea nu a putut fi pregătită')),'image/jpeg',.85))}
+function cropFig(c,b){const m=.012,x0=Math.max(0,b[0]-m)*c.width,y0=Math.max(0,b[1]-m)*c.height,x1=Math.min(1,b[2]+m)*c.width,y1=Math.min(1,b[3]+m)*c.height,w=x1-x0,h=y1-y0,k=Math.min(1,1400/w);
+ const o=document.createElement('canvas');o.width=Math.round(w*k);o.height=Math.round(h*k);o.getContext('2d').drawImage(c,x0,y0,w,h,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.88)}
+async function runOCR(items,label){
+ $('#process').disabled=true;$('#openNew').hidden=true;
+ try{await loadDict();let w=null,conf=0,ocrPages=0;const pages=[];
+  for(let i=0;i<items.length;i++){pageNo=items.length>1?` · pagina ${i+1} din ${items.length}`:'';
+   if(items[i].layer){pages.push(items[i].layer);setBar((i+1)/items.length,'Citesc textul din PDF'+pageNo+'…')}
+   else{w=w||await getWorker();const pc=prep(items[i].c),{data}=await w.recognize(pc,{},{text:true,blocks:true});pages.push(tessParas(data,pc));conf+=data.confidence;ocrPages++}}
+  const figPages=[];let nf=0,nfo=0,ntb=0,figNote='';
+  if($('#figOn').checked){const sm=window.claude&&claude.use?await claude.use('sample'):null;let lim=null;try{lim=sm&&await sm.limits()}catch(e){}
+   if(!sm||!lim||!lim.images)figNote=' Interpretarea desenelor nu e disponibilă în această vizualizare.';
+   else for(let i=0;i<items.length;i++){setBar(.9,'Scriu textul alternativ pentru imagini'+(items.length>1?` · pagina ${i+1} din ${items.length}`:'')+' (Claude)…');
+    try{const res=await sm.json(FIGPROMPT,{images:await toBlobScaled(items[i].c)});const arr=res&&Array.isArray(res.figuri)?res.figuri:[];
+     figPages[i]=arr.map(f=>{const b=(Array.isArray(f.caseta)?f.caseta:[]).map(Number);if(b.length!==4||b.some(isNaN))return null;
+      const c=[Math.max(0,Math.min(b[0],b[2])),Math.max(0,Math.min(b[1],b[3])),Math.min(1,Math.max(b[0],b[2])),Math.min(1,Math.max(b[1],b[3]))];if(c[2]-c[0]<.05||c[3]-c[1]<.04)return null;
+      const fid=FIGS.length;const dec=f.decorativ===true||!String(f.alt||'').trim();FIGS.push({tip:String(f.tip||'figură'),alt:String(f.alt||'').trim(),descriere:String(f.descriere||'').trim(),decorativ:dec,incredere:String(f.incredere||'sigur')});if(!dec)nf++;return{caseta:c,fid}}).filter(Boolean);
+     (res&&Array.isArray(res.formule)?res.formule:[]).forEach(f=>{const b=(Array.isArray(f.caseta)?f.caseta:[]).map(Number);if(b.length!==4||b.some(isNaN)||!String(f.formula||'').trim())return;
+      const c=[Math.min(b[0],b[2]),Math.min(b[1],b[3]),Math.max(b[0],b[2]),Math.max(b[1],b[3])].map(v=>Math.max(0,Math.min(1,v)));const fid=FIGS.length;
+      FIGS.push({kind:'formula',tip:'formulă',formula:String(f.formula).trim(),citire:String(f.citire||'').trim()||formulaToWords(String(f.formula)),explicatie:String(f.explicatie||'').trim()||explainFormula(String(f.formula),''),decorativ:false});nfo++;figPages[i].push({caseta:c,fid})});
+     (res&&Array.isArray(res.tabele)?res.tabele:[]).forEach(t=>{const b=(Array.isArray(t.caseta)?t.caseta:[]).map(Number),rows=(Array.isArray(t.randuri)?t.randuri:[]).filter(Array.isArray).map(r=>r.map(x=>String(x??'').trim()));if(b.length!==4||b.some(isNaN)||!rows.length)return;
+      const c=[Math.min(b[0],b[2]),Math.min(b[1],b[3]),Math.max(b[0],b[2]),Math.max(b[1],b[3])].map(v=>Math.max(0,Math.min(1,v))),fid=FIGS.length;
+      FIGS.push({kind:'table',tip:'tabel',titlu:String(t.titlu||'').trim(),antet:(Array.isArray(t.antet)?t.antet:[]).map(x=>String(x??'').trim()),randuri:rows,decorativ:false});ntb++;figPages[i].push({caseta:c,fid})})}
+    catch(e){const c=e&&e.code;if(['not_granted','sampling_disabled','images_unavailable','not_declared','capability_disabled','capability_removed','session_expired'].includes(c)){figNote=' Interpretarea desenelor nu a fost permisă sau nu e disponibilă; PDF-ul conține doar textul.';break}
+     figNote=c==='rate_limited'?' Limita de cereri Claude a fost atinsă; unele desene nu au fost interpretate.':' Unele desene nu au putut fi interpretate.'}}}
+  const s=structure(pages,figPages);
+  const pageOrder=pages.map(L=>orderColumns(L.filter(l=>l.text),!!L.gap).map(P=>P.map(l=>fixLine(l.text)).join(' ')).join(' ¶ ')),pageTexts=pageOrder.map(t=>t.replace(/ ¶ /g,' '));
+  const small=c=>{const k=Math.min(1,1300/c.width),o=document.createElement('canvas');o.width=c.width*k;o.height=c.height*k;o.getContext('2d').drawImage(c,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.78)};const imgs=items.map(it=>small(it.c));DOCS.ocr={img:imgs[0],imgs,scap:label,stat:'',checks:[],html:s.html};NAMES.ocr=label.replace(/\.[a-z0-9]+$/i,'');
+  cur='ocr';show('ocr');setBar(.96,'Creez PDF-ul adaptat…');
+  const r=await buildPDF(t=>$('#ocrMsg').textContent=t);
+  const how=ocrPages?`OCR pe ${ocrPages} ${ocrPages>1?'pagini':'pagină'} (încredere ${Math.round(conf/ocrPages)}%)`:'text extras direct din PDF, fără OCR';
+  if(r){addPdf(Object.assign(r,{label,img:DOCS.ocr.img,imgs:DOCS.ocr.imgs,html:DOCS.ocr.html,pii:s.pii,how,date:new Date().toLocaleString('ro-RO'),pageTexts,pageOrder}));setBar(1,`Gata: ${s.words} cuvinte, ${how}. Cuvinte necunoscute în dicționar: ${(s.unkRaw*100).toFixed(1)}% → ${(s.unkFix*100).toFixed(1)}% după corectare. Imagini cu text alternativ: ${nf}. Formule descrise în cuvinte: ${nfo}. Tabele extrase: ${ntb}.${figNote} ${s.pii?` Date personale eliminate: ${s.pii}.`:``} PDF-ul adaptat are ${r.pg} pagini.`);$('#openNew').hidden=false;$('#pdfCur').scrollIntoView({behavior:'smooth',block:'start'});if((P.orb.on&&P.orb.auto!==false)||T.auto){openViewer();setTimeout(()=>playFrom(0),400)}}
+ }catch(e){setBar(0,'Nu am putut citi textul: '+(e&&e.message||e)+'. Încearcă o poză mai clară sau alt fișier.')}
+ finally{pageNo='';$('#process').disabled=!pending.length}}
+$('#process').onclick=async()=>{try{setBar(.02,'Pregătesc paginile…');const c=await toCanvases(pending);if(!c.length)throw new Error('fișierul nu are pagini');runOCR(c,pending[0].name)}catch(e){setBar(0,'Nu am putut deschide fișierul: '+(e&&e.message||e))}};
+$('#openNew').onclick=()=>{if(PDFS.length)saveFile(PDFS[0],t=>$('#ocrMsg').textContent=t)};
+
+// ===== Motorul de adaptare: profilul de vedere (afecțiuni combinabile) =====
+const LBL={ref:'vicii de refracție',dal:'daltonism',amb:'ambliopie / strabism',gla:'glaucom',cat:'cataractă',orb:'nevăzător (cecitate)',sta:'Stargardt / degenerescență maculară',ret:'retinopatie diabetică'};
+const PDEF={ref:{on:false,tip:'miopie',size:'1.6'},dal:{on:false,tip:'rg'},amb:{on:false,len:'scurt',spacing:'mare',pause:'10',ruler:true},gla:{on:false,camp:'moderat'},cat:{on:false,fond:'inchis',contrast:'mare',bold:false},orb:{on:false,auto:true},sta:{on:false,size:'28'},ret:{on:false,size:'20'}};
+let P=JSON.parse(JSON.stringify(PDEF));
+try{const s=JSON.parse(localStorage.getItem('lumen-profil'));if(s)for(const c in P)Object.assign(P[c],s[c]||{})}catch(e){}
+if(!['mare','maxim'].includes(P.cat.contrast))P.cat.contrast='mare';try{if(!localStorage.getItem('lumen-v2')){P.cat.bold=false;localStorage.setItem('lumen-v2','1')}}catch(e){}if(+P.ref.size<1.5)P.ref.size='1.6';
+function writeP(){for(const c in P){$('#c-'+c).checked=P[c].on;$(`.cond[data-c="${c}"]`).classList.toggle('on',P[c].on);
+ for(const f in P[c]){if(f==='on')continue;const el=$('#'+c+'-'+f);if(el){if(el.type==='checkbox')el.checked=P[c][f];else el.value=P[c][f]}}}}
+function readP(){for(const c in P){P[c].on=$('#c-'+c).checked;for(const f in P[c]){if(f==='on')continue;const el=$('#'+c+'-'+f);if(el)P[c][f]=el.type==='checkbox'?el.checked:el.value}}
+ try{localStorage.setItem('lumen-profil',JSON.stringify(P))}catch(e){}}
+let pauseT=null;
+function applyProfile(){const b=document.body,R=document.documentElement.style;
+ b.classList.remove('p-ref','p-dal','p-dal-rg','p-dal-tri','p-dal-mono','p-amb','p-gla','p-cat','p-cat-crem');
+ let size=1.05,measure=68,lh=1.65;
+ if(P.ref.on){b.classList.add('p-ref');size=Math.max(size,+P.ref.size);lh=P.ref.tip==='astigmatism'?1.95:1.8}
+ if(P.cat.on){b.classList.add('p-cat');if(P.cat.fond==='crem')b.classList.add('p-cat-crem');size=Math.max(size,1.5);const mx=P.cat.contrast==='maxim';0}else b.style.removeProperty('--fg');
+ if(P.amb.on){b.classList.add('p-amb');measure=Math.min(measure,P.amb.len==='scurt'?40:55);lh=Math.max(lh,1.9)}
+ if(P.gla.on){b.classList.add('p-gla');const g={usor:[60,1.6],moderat:[45,1.35],sever:[32,1.2]}[P.gla.camp];measure=Math.min(measure,g[0]);size=Math.min(size,g[1])}
+ if(P.dal.on)b.classList.add('p-dal','p-dal-'+P.dal.tip);
+ setFs(size);R.setProperty('--lh',lh);R.setProperty('--measure',measure+'ch');
+ const on=Object.keys(P).filter(c=>P[c].on).map(c=>LBL[c]);
+ $('#profLine').textContent=on.length?'Adaptat pentru: '+on.join(', ')+'.':'Niciun profil de vedere ales. Alege-l din „Profilul meu de vedere”.';
+ $('#chipN').textContent=on.length;$('#chipT').textContent=on.length?(on.length>1?on.length+' afecțiuni':on[0].charAt(0).toUpperCase()+on[0].slice(1)):'Alege profilul';
+ $('#upProf').textContent=on.length?'PDF-ul va fi adaptat pentru: '+on.join(', ')+'.':'Nu ai ales încă afecțiunile. Alege-le din „Profilul meu de vedere”, altfel PDF-ul va avea doar textul structurat.';
+ $('#afterH').textContent=on.length?'După · adaptat pentru '+on.join(', '):'După · text structurat';
+ // Glaucom: rezumat + cuprins la început
+ const sm=$('#summary');sm.hidden=!P.gla.on;
+ if(P.gla.on){const hs=[...doc.querySelectorAll('h2,h3')];hs.forEach((h,i)=>h.id='sec'+i);const p1=doc.querySelector('p');
+  const first=p1?(p1.textContent.match(/^.*?[.!?](\s|$)/)||[p1.textContent])[0]:'';
+  sm.innerHTML=`<b>Pe scurt</b><p style="margin:.2em 0 .6em">${esc(first)}</p><b>Cuprins</b><ol>${hs.map((h,i)=>`<li><button data-to="sec${i}">${esc(h.textContent)}</button></li>`).join('')}</ol>`;
+  sm.querySelectorAll('[data-to]').forEach(x=>x.onclick=()=>{const t=document.getElementById(x.dataset.to);t.scrollIntoView({block:'start'});t.setAttribute('tabindex','-1');t.focus()})}
+ // Ambliopie: riglă de citire + pauze
+ $('#ruler').hidden=!(P.amb.on&&P.amb.ruler);if(!$('#ruler').hidden)placeRuler(0);
+ clearInterval(pauseT);if(P.amb.on)pauseT=setInterval(()=>{if(!$('#v-lectie').hidden)$('#toast').hidden=false},+P.amb.pause*60000);
+}
+let rulerY=0;const lineH=()=>parseFloat(getComputedStyle(doc).lineHeight)||24;
+function placeRuler(y){const h=lineH(),max=Math.max(0,doc.offsetHeight-h);rulerY=Math.max(0,Math.min(max,Math.floor(y/h)*h));const r=$('#ruler');r.style.top=rulerY+'px';r.style.height=h+'px'}
+doc.addEventListener('mousemove',e=>{if($('#ruler').hidden)return;placeRuler(e.clientY-doc.getBoundingClientRect().top)});
+doc.addEventListener('keydown',e=>{if($('#ruler').hidden)return;if(e.key==='ArrowDown'){placeRuler(rulerY+lineH()+1);e.preventDefault()}else if(e.key==='ArrowUp'){placeRuler(rulerY-lineH()+1);e.preventDefault()}});
+document.querySelectorAll('#v-vedere input,#v-vedere select').forEach(el=>el.addEventListener('change',()=>{readP();writeP();applyProfile();
+ const on=Object.keys(P).filter(c=>P[c].on).map(c=>LBL[c]);$('#vedMsg').textContent=on.length?'Salvat. Textul se adaptează pentru: '+on.join(', ')+'.':'Salvat. Niciun profil activ.'}));
+$('#resetP').onclick=()=>{P=JSON.parse(JSON.stringify(PDEF));try{localStorage.removeItem('lumen-profil')}catch(e){}writeP();applyProfile();$('#vedMsg').textContent='Profilul a fost șters.'};
+$('#tOk').onclick=()=>{$('#toast').hidden=true};
+$('#tAudio').onclick=()=>{$('#toast').hidden=true;go('lectie');if(!speaking)play()};
+// ===== PDF nou, cu textul adaptat după profilul de vedere =====
+let fontB64=null;
+async function loadFonts(){if(fontB64)return fontB64;
+ const get=async p=>{const r=await fetch(abs(p));if(!r.ok)throw new Error('fontul nu s-a încărcat');const u=new Uint8Array(await r.arrayBuffer());let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+ fontB64={r:await get('fonts/Atkinson-Regular.ttf'),b:await get('fonts/Atkinson-Bold.ttf')};return fontB64}
+// simbolurile pe care fontul PDF nu le are sunt scrise cu caractere existente
+const GLYPH={'→':'->','⇒':'=>','⇌':'<=>','α':'alfa','β':'beta','γ':'gama','λ':'lambda','μ':'miu','ρ':'ro','σ':'sigma','θ':'teta','ω':'omega','⁰':'^0','⁴':'^4','⁵':'^5','⁶':'^6','⁷':'^7','⁸':'^8','⁹':'^9','⁻':'^-','⁺':'^+','ⁿ':'^n'};
+const clean=s=>s.replace(/\s+/g,' ').replace(/[₀-₉]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x2050)).replace(/[→⇒⇌αβγλμρσθω⁰⁴-⁹⁻⁺ⁿ]/g,c=>GLYPH[c]||c).trim();
+function docBlocks(){const out=[];
+ [...doc.children].forEach(el=>{const t=el.tagName;
+  if(t==='H2'||t==='H3')out.push({k:t.toLowerCase(),t:clean(el.textContent)});
+  else if(t==='P')out.push({k:'p',t:clean(el.textContent)});
+  else if(t==='UL'||t==='OL')el.querySelectorAll('li').forEach(li=>out.push({k:'li',t:clean(li.textContent)}));
+  else if(el.classList.contains('tblw')){const tb=el.querySelector('table'),hs=[...tb.querySelectorAll('thead th')].map(x=>clean(x.textContent));
+   out.push({k:'label',t:'Tabel, citit rând cu rând:'});tb.querySelectorAll('tbody tr').forEach(tr=>out.push({k:'li',t:[...tr.cells].map((c,i)=>(hs[i]?hs[i]+': ':'')+clean(c.textContent)).join(' · ')}))}
+  else if(t==='FIGURE'&&el.classList.contains('fig')){const f=FIGS[+el.dataset.fid];if(f)out.push({k:'fig',f})}
+  else if(t==='FIGURE'){const b=el.querySelector('b'),lab=b?clean(b.textContent):'Descriere';out.push({k:'box',lab,t:clean(el.textContent).replace(lab,'').trim(),flag:el.classList.contains('flag')})}
+  else if(el.classList.contains('formula')){const c=el.querySelector('code'),p=el.querySelector('p');out.push({k:'box',lab:'Formulă: '+(c?clean(c.textContent):''),t:p?clean(p.textContent):''})}});
+ return out}
+// Reguli PDF per afecțiune; la combinații: font = cel mai mare cerut (plafonat de glaucom), rând = cel mai scurt, contrast = cel mai mare.
+function pdfStyle(){let fs=14,lh=1.55,chars=75,cs=0,ws=false,bodyBold=false,rules=false,bg=[255,255,255],fg=[12,10,16],acc=[90,30,170],muted=[45,40,55];
+ if(P.ref.on){fs=Math.max(fs,Math.max(P.ref.tip==='hipermetropie'?20:18,+P.ref.size*12));lh=P.ref.tip==='astigmatism'?1.9:1.75;if(P.ref.tip==='astigmatism')cs=.04}
+ if(P.cat.on){fs=Math.max(fs,18);lh=Math.max(lh,1.6);bodyBold=!!P.cat.bold;const mx=P.cat.contrast==='maxim';
+  if(P.cat.fond==='crem'){bg=[246,240,222];fg=mx?[0,0,0]:[30,24,14];acc=[90,40,150];muted=[70,60,45]}
+  else{bg=[18,15,11];fg=mx?[250,248,242]:[236,230,218];acc=[236,196,110];muted=[185,176,160]}}
+ if(P.gla.on){const g={usor:[60,19],moderat:[45,17],sever:[32,15]}[P.gla.camp];chars=Math.min(chars,g[0]);fs=Math.min(fs,g[1]);
+  if(!P.cat.on){fg=[0,0,0];muted=[55,50,65];acc=[80,20,170]}}
+ if(P.amb.on){chars=Math.min(chars,P.amb.len==='scurt'?40:55);lh=Math.max(lh,1.9);cs=Math.max(cs,{normala:.05,mare:.1,foarte:.16}[P.amb.spacing]||.1);ws=P.amb.spacing!=='normala';rules=P.amb.ruler!==false}
+ if(P.dal.on){const dark=P.cat.on&&P.cat.fond!=='crem';acc={rg:dark?[120,170,255]:[25,95,200],tri:dark?[255,110,140]:[190,25,85],mono:fg}[P.dal.tip]}
+ if(P.sta.on){fs=Math.max(fs,+P.sta.size||28);chars=Math.min(chars,35);lh=Math.max(lh,1.75);rules=true;if(!P.cat.on){fg=[0,0,0];muted=[50,50,60]}}
+ if(P.ret.on){fs=Math.max(fs,+P.ret.size||20);lh=Math.max(lh,1.75);if(!P.cat.on){fg=[0,0,0];muted=[50,50,60]}}
+ const pauseWords=P.amb.on?(+P.amb.pause||10)*80:0; // ~80 cuvinte/minut la citire cu vedere slabă
+ // setarile din Aspectul textului se aplica peste profil
+ const TT=typeof T!=='undefined'?T:null;let toc=P.gla.on;
+ if(TT){const c=TCOL[TT.color];if(c){bg=rgb(c.bg);fg=rgb(c.fg);muted=rgb(c.mu);acc=fg}if(TT.size)fs=Math.max(14,fs+TT.size);if(TT.lh!=='auto')lh=+TT.lh;if(TT.width!=='auto')chars=+TT.width;if(TT.ls!=='auto')cs=Math.max(cs,+TT.ls);if(TT.rules)rules=true;if(TT.toc)toc=true}
+ return{fs,lh,chars,cs,ws,bodyBold,rules,bg,fg,acc,muted,pauseWords,toc}}
+// Imagini: daltonizare (Fidaner/Viénot), tonuri de gri cu contrast întins, atenuare pentru cataractă
+async function processImage(url,mode){const im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=url});
+ const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
+ const d=x.getImageData(0,0,c.width,c.height),p=d.data;
+ if(mode==='mono'){let lo=255,hi=0;const g=new Float32Array(p.length/4);for(let i=0,j=0;i<p.length;i+=4,j++){const v=.2126*p[i]+.7152*p[i+1]+.0722*p[i+2];g[j]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+  const k=255/Math.max(1,hi-lo);for(let i=0,j=0;i<p.length;i+=4,j++){p[i]=p[i+1]=p[i+2]=(g[j]-lo)*k}}
+ else if(mode==='dim'){for(let i=0;i<p.length;i+=4){p[i]*=.78;p[i+1]*=.78;p[i+2]*=.78}}
+ else{for(let i=0;i<p.length;i+=4){const R=p[i],G=p[i+1],B=p[i+2];
+  const L=17.8824*R+43.5161*G+4.11935*B,M=3.45565*R+27.1554*G+3.86714*B,S=.0299566*R+.184309*G+1.46709*B;
+  let l=L,m=M,s=S;if(mode==='tri')s=-.395913*L+.801109*M;else m=.494207*L+1.24827*S;
+  const r=.0809444479*l-.130504409*m+.116721066*s,g=-.0102485335*l+.0540193266*m-.113614708*s,b=-.000365296938*l-.00412161469*m+.693511405*s;
+  const er=R-r,eg=G-g,eb=B-b;p[i+1]=G+.7*er+eg;p[i+2]=B+.7*er+eb}}
+ x.putImageData(d,0,0);return c.toDataURL('image/jpeg',.85)}
+const SAMPLE='Organizatorul își rezervă dreptul de a modifica prezentul regulament și condițiile de participare';
+async function buildPDF(say){
+ if(!window.jspdf){say('Generatorul de PDF nu s-a încărcat. Reîncarcă pagina.');return null}
+ try{say('Creez PDF-ul adaptat…');const F=await loadFonts();const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({unit:'pt',format:'a4'});pdf.addFileToVFS('A.ttf',F.r);pdf.addFont('A.ttf','Atk','normal');pdf.addFileToVFS('AB.ttf',F.b);pdf.addFont('AB.ttf','Atk','bold');
+  const S=pdfStyle(),W=595.28,H=841.89,M=54,em=(pdf.setFont('Atk',S.bodyBold?'bold':'normal'),pdf.setFontSize(S.fs),pdf.getTextWidth(SAMPLE)/SAMPLE.length/S.fs),colW=Math.min(W-2*M,S.chars*S.fs*(em+S.cs)*(S.ws?1.25:1)),x0=P.gla.on?(W-colW)/2:M;
+  const rule=S.bg.map((v,i)=>Math.round(v*.65+S.muted[i]*.35));
+  const on=Object.keys(P).filter(c=>P[c].on).map(c=>LBL[c]);const names=on.length?on.join(', '):'fără profil (text structurat)';
+  let y=0,pg=0;
+  const newPage=()=>{if(pg)pdf.addPage();pg++;pdf.setFillColor(...S.bg);pdf.rect(0,0,W,H,'F');pdf.setFont('Atk','normal');pdf.setFontSize(9);pdf.setTextColor(...S.muted);
+   pdf.text('Adapti · adaptat pentru: '+names,M,30);pdf.text('Pagina '+pg,W-M,H-24,{align:'right'});y=M+6};
+  const need=h=>{if(y+h>H-M)newPage()};
+  const para=(text,size,bold,color,indent=0,after=0)=>{pdf.setFont('Atk',bold||S.bodyBold?'bold':'normal');pdf.setFontSize(size);pdf.setTextColor(...color);
+   const lhp=size*S.lh,cs=S.cs*size,t2=S.ws?text.replace(/ /g,'  '):text;
+   const font=bold||S.bodyBold?'bold':'normal',lines=pdf.splitTextToSize(t2,(colW-indent)*em/(em+S.cs));
+   if(lines.length>=2&&y+lhp<=H-M&&y+2*lhp>H-M)newPage(); // fără rând orfan la final de pagină
+   lines.forEach(l=>{need(lhp);
+    pdf.setFont('Atk',font);pdf.setFontSize(size);pdf.setTextColor(...color); // reaplicat după fiecare schimbare de pagină (antetul folosea 9 pt gri)
+    pdf.text(l,x0+indent,y+size,{charSpace:cs});
+    if(S.rules){pdf.setDrawColor(...rule);pdf.setLineWidth(.4);pdf.line(x0+indent,y+lhp-1,x0+colW,y+lhp-1)}y+=lhp});y+=after};
+  newPage();const B=docBlocks();const FB=B.filter(b=>b.k==='fig'&&!b.f.decorativ);
+  para('Adaptat automat: textul a fost recunoscut prin OCR'+(FB.length?(FB.every(b=>b.f.approved)?'; descrierile imaginilor și formulele, generate cu AI, au fost aprobate de profesor':'; descrierile imaginilor și formulele sunt generate cu AI și trebuie verificate de profesor'):'')+'. Verifică informațiile cu manualul.',S.fs,false,S.muted,0,S.fs*.8);
+
+  if(S.toc){const h2=B.find(b=>b.k==='h2');if(h2){if(pdf.outline)pdf.outline.add(null,h2.t,{pageNumber:pg});para(h2.t,S.fs*1.6,true,S.fg,0,S.fs*.6)}
+   const H3=B.filter(b=>b.k==='h3');if(H3.length>=2){para('Cuprins',S.fs*1.1,true,S.fg,0,2);H3.forEach((h,i)=>para((i+1)+'. '+h.t,S.fs,false,S.fg,8));y+=S.fs*.6;pdf.setDrawColor(...S.muted);pdf.setLineWidth(.8);pdf.line(x0,y,x0+colW,y);y+=S.fs}}
+  let wc=0;B.forEach((b,i)=>{
+   if(b.k==='h2'){if(S.toc)return;need(S.fs*S.lh*4.2);if(pdf.outline)pdf.outline.add(null,b.t,{pageNumber:pg});para(b.t,S.fs*1.6,true,S.fg,0,S.fs*.5)}
+   else if(b.k==='h3'){y+=S.fs*.9;need(S.fs*S.lh*3.7);if(pdf.outline)pdf.outline.add(null,b.t,{pageNumber:pg});para(b.t,S.fs*1.3,true,S.fg,0,S.fs*.3)}
+   else if(b.k==='p')para(b.t,S.fs,false,S.fg,0,S.fs*.6);
+   else if(b.k==='label')para(b.t,S.fs,true,S.fg,0,2);
+   else if(b.k==='li'){need(S.fs*S.lh*2);pdf.setFont('Atk','bold');pdf.setFontSize(S.fs);pdf.setTextColor(...S.acc);pdf.text('•',x0+4,y+S.fs);para(b.t,S.fs,false,S.fg,S.fs*1.2,S.fs*.2)}
+   else if(b.k==='fig'){const f=b.f;if(f.decorativ)return; // imaginile decorative nu primesc text (WCAG: alt gol)
+    if(f.kind==='table'){const C=Math.max(f.antet.length,...f.randuri.map(r=>r.length));y+=S.fs*.4;need(S.fs*S.lh*3);const y0=y,pg0=pg;
+     para('Tabel'+(f.titlu?': '+f.titlu:'')+' · '+f.randuri.length+(f.randuri.length===1?' rând':' rânduri')+', '+C+(C===1?' coloană':' coloane')+(f.approved?' · aprobat de profesor':' · extras cu AI'),S.fs,true,S.acc,14,4);
+     // în coloană îngustă (glaucom, Stargardt, ambliopie) fiecare celulă stă pe rândul ei, ca rândul de tabel să nu se rupă greu de urmărit
+     const narrow=S.chars<=45||colW<S.fs*24;
+     f.randuri.forEach((r,ri)=>{need(S.fs*S.lh*2);pdf.setFont('Atk','bold');pdf.setFontSize(S.fs);pdf.setTextColor(...S.acc);pdf.text(String(ri+1)+'.',x0+16,y+S.fs);
+      const cells=r.map((v,k)=>(f.antet[k]?f.antet[k]+': ':'')+(v||'—'));
+      if(narrow)cells.forEach((c,k)=>para(c,S.fs,false,S.fg,14+S.fs*1.6,k===cells.length-1?S.fs*.45:0));else para(cells.join(' · '),S.fs,false,S.fg,14+S.fs*1.6,S.fs*.2)});
+     if(pg===pg0){pdf.setDrawColor(...S.acc);pdf.setLineWidth(3);pdf.line(x0+3,y0+2,x0+3,y-2)}y+=S.fs*.8;return}
+    if(f.kind==='formula'){y+=S.fs*.4;need(S.fs*S.lh*3);const y0=y,pg0=pg;para('Formulă'+(f.approved?' · aprobată de profesor':f.auto?' · citire generată automat':' · descrisă cu AI'),S.fs,true,S.acc,14,2);para(clean(f.formula),S.fs*1.15,true,S.fg,14,4);
+     if(f.citire)para('Se citește: '+f.citire,S.fs,false,S.fg,14,f.explicatie?S.fs*.3:0);if(f.explicatie)para('Ce înseamnă: '+f.explicatie,S.fs,false,S.fg,14,0);if(pg===pg0){pdf.setDrawColor(...S.acc);pdf.setLineWidth(3);pdf.line(x0+3,y0+2,x0+3,y-2)}y+=S.fs*.8;return}
+    y+=S.fs*.5;need(S.fs*S.lh*3);const y0=y,pg0=pg,TIP=f.tip.charAt(0).toUpperCase()+f.tip.slice(1);
+    para((f.incredere==='nesigur'?'[!] De verificat de profesor · ':'')+'Text alternativ · '+TIP+(f.approved?' · aprobat de profesor':' · generat cu AI'),S.fs,true,S.acc,14,2);para(f.alt.replace(/^[^:]{2,20}:\s*/,''),S.fs,false,S.fg,14,f.descriere?S.fs*.4:0);
+    if(f.descriere){para('Descriere detaliată:',S.fs,true,S.fg,14,2);f.descriere.split(/(?<=[.!?])\s+(?=\p{Lu})/u).forEach(s=>para(s,S.fs,false,S.fg,14,S.fs*.15))}
+    if(pg===pg0){pdf.setDrawColor(...S.acc);pdf.setLineWidth(3);if(f.incredere==='nesigur')pdf.setLineDashPattern([5,4],0);pdf.line(x0+3,y0+2,x0+3,y-2);pdf.setLineDashPattern([],0)}y+=S.fs*.8}
+   else if(b.k==='box'){y+=S.fs*.4;need(S.fs*S.lh*2);const y0=y,pg0=pg;
+    para((b.flag?'[!] Atenție — ':'')+b.lab,S.fs,true,b.flag&&!P.dal.on?S.acc:S.acc,14,2);para(b.t,S.fs,false,S.fg,14,0);
+    if(pg===pg0){pdf.setDrawColor(...S.acc);pdf.setLineWidth(3);if(b.flag)pdf.setLineDashPattern([5,4],0);pdf.line(x0+3,y0+2,x0+3,y-2);pdf.setLineDashPattern([],0)}y+=S.fs*.8}
+   if(S.pauseWords&&/^(p|li|box)$/.test(b.k)){wc+=b.t.split(/\s+/).length;if(wc>=S.pauseWords&&i<B.length-1){wc=0;y+=S.fs*.3;para('— Pauză: 20 de secunde —',S.fs,true,S.acc,0,S.fs*.8)}}});
+  const d=DOCS[cur];
+  // fără anexă: PDF-ul conține un singur rezultat; comparația cu originalul rămâne în aplicație
+  const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
+  const fname=slug((NAMES[cur]||'lectie'))+'-adaptat'+(on.length?'-'+slug(Object.keys(P).filter(c=>P[c].on).join('-')):'')+'.pdf';
+  return{blob:pdf.output('blob'),fname,pg,names};
+ }catch(e){say('Nu am putut crea PDF-ul: '+(e&&e.message||e));return null}}
+async function saveFile(it,say){
+ if(window.claude&&claude.use){const dl=await claude.use('downloads');
+  if(!dl){say('Descărcarea nu e disponibilă în această vizualizare. Deschide aplicația pe claude.ai într-un browser.');return}
+  try{await dl.save({filename:it.fname,data:it.blob});say('PDF salvat: '+it.fname+' ('+it.pg+' pagini).')}
+  catch(e){say(e&&e.code==='declined'?'Ai anulat salvarea PDF-ului.':e&&e.code==='host_unavailable'?'Aplicația aceasta nu poate salva fișiere. Deschide pagina într-un browser.':'Nu am putut salva PDF-ul ('+(e&&e.code||e)+').')}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(it.blob);a.download=it.fname;document.body.appendChild(a);a.click();a.remove();say('PDF descărcat: '+it.fname+' ('+it.pg+' pagini).')}}
+$('#pdfBtn').onclick=async()=>{const r=await buildPDF(t=>$('#pdfMsg').textContent=t);if(r)saveFile(r,t=>$('#pdfMsg').textContent=t)};
+// ===== Secțiunea „PDF-ul adaptat” =====
+const PDFS=[];let sel=-1,pgView=1;
+function addPdf(o){PDFS.unshift(o);sel=0;pgView=1;$('#pdfMsg2').textContent='';renderPdfView()}
+async function renderPdfView(){const has=PDFS.length>0;$('#pdfEmpty').hidden=has;$('#pdfCur').hidden=!has;$('#pdfAll').hidden=PDFS.length<2;if(!has)return;
+ const it=PDFS[sel];$('#pdfName').textContent=it.fname;$('#pdfFrom').textContent='Din: '+it.label;$('#pdfMeta').textContent='Adaptat pentru: '+it.names+' · '+it.pg+(it.pg>1?' pagini':' pagină');
+ const oi=$('#origImg');oi.hidden=!it.img;if(it.img)oi.src=it.img;
+ $('#pdfList').innerHTML=PDFS.map((p,i)=>`<li class="${i===sel?'sel':''}"><span><b>${esc(p.fname)}</b><br><span class="note">${esc(p.names)}</span></span><span class="row"><button class="tool" data-pick="${i}">${i===sel?'Afișat':'Afișează'}</button><button class="tool" data-listen="${i}">▶ Ascultă</button></span></li>`).join('');
+ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{sel=+b.dataset.pick;pgView=1;renderPdfView()});document.querySelectorAll('[data-listen]').forEach(b=>b.onclick=()=>{if(typeof stopAudio==='function')stopAudio();sel=+b.dataset.listen;pgView=1;renderPdfView();ri=-1;playFrom(0)});
+ drawPage()}
+async function drawPage(){const it=PDFS[sel];if(!it)return;
+ try{if(!pdfjs)throw new Error('previzualizarea nu e disponibilă');if(!it.doc)it.doc=await pdfjs.getDocument({data:new Uint8Array(await it.blob.arrayBuffer())}).promise;
+  pgView=Math.max(1,Math.min(it.doc.numPages,pgView));const page=await it.doc.getPage(pgView),c=$('#pv'),w=(c.parentElement.clientWidth||400)-36,v0=page.getViewport({scale:1}),
+  vp=page.getViewport({scale:Math.max(.5,w/v0.width)*(window.devicePixelRatio||1)});c.width=vp.width;c.height=vp.height;
+  await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  $('#pvLbl').textContent=`După · PDF adaptat, pagina ${pgView} din ${it.doc.numPages}`;$('#pvPrev').disabled=pgView<=1;$('#pvNext').disabled=pgView>=it.doc.numPages}
+ catch(e){$('#pvLbl').textContent='După · PDF adaptat ('+(e&&e.message||e)+'; îl poți descărca)'}}
+$('#pvPrev').onclick=()=>{pgView--;drawPage()};$('#pvNext').onclick=()=>{pgView++;drawPage()};
+$('#pdfDl').onclick=()=>saveFile(PDFS[sel],t=>$('#pdfMsg2').textContent=t);
+// ===== Vizualizare în aplicație, fără salvare: toate paginile + versiune text pentru NVDA =====
+let vwZoom=1,vwBack=null,vwRun=0;
+async function drawViewer(){const it=PDFS[sel],run=++vwRun,box=$('#vwPages');if(!it)return;$('#vwZ').textContent=Math.round(vwZoom*100)+'%';$('#vwTextBox').style.fontSize=(20*vwZoom)+'px';
+ try{if(!pdfjs)throw new Error('previzualizarea nu e disponibilă');if(!it.doc)it.doc=await pdfjs.getDocument({data:new Uint8Array(await it.blob.arrayBuffer())}).promise;
+  const n=it.doc.numPages,base=Math.min(($('.vwbody').clientWidth||800)-40,820);box.innerHTML='';$('#vwMsg').textContent='Se afișează '+n+(n>1?' pagini…':' pagină…');
+  for(let i=1;i<=n;i++){if(run!==vwRun)return;const pg=await it.doc.getPage(i),v0=pg.getViewport({scale:1}),css=base*vwZoom,vp=pg.getViewport({scale:css/v0.width*(window.devicePixelRatio||1)}),c=document.createElement('canvas');
+   c.width=vp.width;c.height=vp.height;c.style.width=css+'px';c.setAttribute('aria-hidden','true');box.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+  $('#vwMsg').textContent=n+(n>1?' pagini':' pagină')+'. PDF-ul nu a fost salvat; îl poți descărca oricând.'}
+ catch(e){$('#vwMsg').textContent='Nu am putut afișa PDF-ul ('+(e&&e.message||e)+'). Îl poți descărca.'}}
+function fillViewerText(it){const a=$('#vwText');a.innerHTML=it.html;
+ a.querySelectorAll('figure.fig').forEach(f=>{const F=FIGS[+f.dataset.fid];if(!F||F.decorativ){f.remove();return}
+  if(F.kind==='table'){f.innerHTML=`<table><caption>${esc('Tabel'+(F.titlu?': '+F.titlu:'')+(F.approved?' (aprobat de profesor)':' (extras cu AI)'))}</caption>${F.antet.length?'<thead><tr>'+F.antet.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead>':''}<tbody>${F.randuri.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')}</tbody></table>`}
+  else if(F.kind==='formula')f.innerHTML=`<b>Formulă:</b> ${esc(F.formula)}${F.citire?'<br>Se citește: '+esc(F.citire):''}${F.explicatie?'<br>Ce înseamnă: '+esc(F.explicatie):''}`;
+  else f.innerHTML=`<b>${F.incredere==='nesigur'?'[De verificat de profesor] ':''}Text alternativ:</b> ${esc(F.alt)}${F.descriere?'<p>'+esc(F.descriere)+'</p>':''}`});
+ a.querySelectorAll('p.junk').forEach(p=>p.setAttribute('aria-label','Zonă omisă: semnătură, ștampilă sau text ilizibil'))}
+function openViewer(){const it=PDFS[sel];if(!it)return;vwBack=document.activeElement;$('#vwT').textContent=it.fname;$('#vwInfo').textContent='Adaptat pentru: '+it.names;
+ fillViewerText(it);$('#viewer').hidden=false;document.body.style.overflow='hidden';setTextBox(false);const h=$('#vwTextBox').querySelector('h2,h3');if(h){h.setAttribute('tabindex','-1');h.focus()}else $('#vwClose').focus();drawViewer()}
+// versiunea text (cu titluri recunoscute de cititorul de ecran) e deschisă implicit și primește focusul
+// Pe ecran se vede un singur lucru: paginile PDF SAU textul. Textul cu titluri rămâne mereu disponibil pentru NVDA.
+function setTextBox(on){const b=$('#vwTextBox'),t=$('#vwTextBtn');b.classList.toggle('sr-only',!on);$('#vwPages').hidden=on;t.textContent=on?'Arată paginile PDF':'Arată textul cu titluri';
+ if(on){const h=b.querySelector('h2,h3')||b;h.setAttribute('tabindex','-1');h.focus()}}
+function closeViewer(){if(typeof stopAudio==='function')stopAudio();vwRun++;$('#viewer').hidden=true;document.body.style.overflow='';$('#vwPages').innerHTML='';if(vwBack&&vwBack.focus)vwBack.focus()}
+$('#pdfView').onclick=openViewer;$('#vwClose').onclick=closeViewer;
+$('#vwIn').onclick=()=>{vwZoom=Math.min(3,vwZoom+.25);drawViewer()};$('#vwOut').onclick=()=>{vwZoom=Math.max(.5,vwZoom-.25);drawViewer()};
+$('#vwDl').onclick=()=>saveFile(PDFS[sel],t=>$('#vwMsg').textContent=t);
+$('#vwTextBtn').onclick=()=>setTextBox($('#vwTextBox').classList.contains('sr-only'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#viewer').hidden)closeViewer()});
+$('#pdfRedo').onclick=async()=>{const it=PDFS[sel];DOCS.tmp={img:it.img,imgs:it.imgs};NAMES.tmp=it.label;const keep=cur;cur='tmp';doc.innerHTML=it.html;
+ const r=await buildPDF(t=>$('#pdfMsg2').textContent=t);cur=keep;if(r){Object.assign(it,r,{doc:null});pgView=1;renderPdfView();$('#pdfMsg2').textContent='Am refăcut PDF-ul pentru: '+r.names+'.'}};
+writeP();ready=true;applyProfile();
+// Profesor
+
+// Setări (sincronizate cu bara de unelte)
+$('#sFs').oninput=e=>setFs(+e.target.value);
+$('#sHc').onchange=e=>{document.body.classList.toggle('hc',e.target.checked);$('#hc').setAttribute('aria-pressed',e.target.checked)};
+$('#sWide').onchange=e=>{document.body.classList.toggle('wide',e.target.checked);$('#wide').setAttribute('aria-pressed',e.target.checked)};
+$('#hc').addEventListener('click',()=>$('#sHc').checked=document.body.classList.contains('hc'));
+$('#wide').addEventListener('click',()=>$('#sWide').checked=document.body.classList.contains('wide'));
+$('#sTheme').onchange=e=>{e.target.value?document.documentElement.setAttribute('data-theme',e.target.value):document.documentElement.removeAttribute('data-theme')};
+// Citire cu voce tare (Web Speech API, gratuit, în browser)
+function stop(){if(synth)synth.cancel();speaking=false;document.querySelectorAll('[data-say]').forEach(x=>{x.textContent='▶ Ascultă';delete x.dataset.playing});$('#play').textContent='▶ Citește cu voce tare';doc.querySelectorAll('.reading').forEach(m=>m.classList.remove('reading'))}
+function play(){if(!synth){$('#play').textContent='Vocea nu e disponibilă în acest browser';return}
+ if(speaking){stop();return}
+ const parts=[...doc.querySelectorAll('h2,h3,p,li,tr,figure')].filter(e=>!e.closest('figure p'));
+ speaking=true;$('#play').textContent='■ Oprește citirea';let i=0;
+ const next=()=>{if(!speaking||i>=parts.length){stop();return}const el=parts[i++];
+  doc.querySelectorAll('.reading').forEach(m=>m.classList.remove('reading'));el.classList.add('reading');el.style.setProperty('outline','2px solid var(--accent)');
+  const u=new SpeechSynthesisUtterance(el.innerText);u.lang='ro-RO';u.rate=rate;u.onend=()=>{el.style.outline='';next()};u.onerror=()=>{el.style.outline='';stop()};synth.speak(u)};
+ next();}
+$('#play').onclick=play;$('#bannerPlay').onclick=play;
+// ===== Aspectul textului: setări manuale, aplicate peste profilul de vedere =====
+const TDEF={color:'auto',size:0,lh:'auto',width:'auto',ls:'auto',rules:false,toc:false,app:false};
+let T=Object.assign({},TDEF);try{Object.assign(T,JSON.parse(localStorage.getItem('adapti-text'))||{})}catch(e){}
+const TCOL={gb:{bg:'#000000',fg:'#FFE680',mu:'#e8d68a',pa:'#0f0d05',pb:'#1a1608',ln:'#3d3510'},wb:{bg:'#000000',fg:'#ffffff',mu:'#c8c8c8',pa:'#111111',pb:'#1b1b1b',ln:'#333333'},soft:{bg:'#1c1c1e',fg:'#ddd8cb',mu:'#bdb8ab',pa:'#2c2c2e',pb:'#3a3a3c',ln:'#48484a'},bw:{bg:'#ffffff',fg:'#000000',mu:'#3c3c43',pa:'#f2f2f7',pb:'#e5e5ea',ln:'#c7c7cc'}};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function writeT(){document.querySelectorAll('input[name=tcolor]').forEach(r=>r.checked=r.value===T.color);$('#tApp').checked=T.app;$('#tLh').value=T.lh;$('#tWidth').value=T.width;$('#tLs').value=T.ls;$('#tRules').checked=T.rules;$('#tToc').checked=T.toc;
+ $('#tSizeOut').textContent=T.size?(T.size>0?'+':'')+T.size+' pt':'Automat'}
+function applyT(){try{localStorage.setItem('adapti-text',JSON.stringify(T))}catch(e){}
+ const c=TCOL[T.color],pv=$('#tPrev'),R=document.documentElement.style,vt=$('#vwTextBox').style;
+ const fs=Math.max(14,(P.ref.on?Math.max(18,+P.ref.size*12):P.cat.on?18:16)+T.size);
+ pv.style.background=c?c.bg:'#000';pv.style.color=c?c.fg:'#FFE680';pv.style.fontSize=fs+'px';pv.style.lineHeight=T.lh==='auto'?'1.6':T.lh;pv.style.letterSpacing=T.ls==='auto'?'0':T.ls+'em';pv.style.maxWidth=T.width==='auto'?'none':T.width+'ch';
+ pv.style.backgroundImage=T.rules?`repeating-linear-gradient(transparent 0 calc(1em*${T.lh==='auto'?1.6:T.lh} - 1px),${c?c.mu:'#e8d68a'}55 calc(1em*${T.lh==='auto'?1.6:T.lh} - 1px) calc(1em*${T.lh==='auto'?1.6:T.lh}))`:'none';
+ vt.setProperty('--tbg',c?c.bg:'#0f0d05');vt.setProperty('--tfg',c?c.fg:'var(--fg)');vt.setProperty('--tfs',(fs+2)+'px');vt.setProperty('--tlh',T.lh==='auto'?'1.6':T.lh);vt.setProperty('--tls',T.ls==='auto'?'0':T.ls+'em');vt.setProperty('--tw',T.width==='auto'?'70ch':T.width+'ch');
+ if(T.app&&c){R.setProperty('--bg',c.bg);R.setProperty('--fg',c.fg);R.setProperty('--accent',c.fg);R.setProperty('--muted',c.mu);R.setProperty('--panel',c.pa);R.setProperty('--panel2',c.pb);R.setProperty('--line',c.ln);document.body.style.background=c.bg;document.body.style.color=c.fg}
+ else{['--bg','--fg','--accent','--muted','--panel','--panel2','--line'].forEach(k=>R.removeProperty(k));document.body.style.background='';document.body.style.color=''}
+ writeT()}
+document.querySelectorAll('input[name=tcolor]').forEach(r=>r.onchange=()=>{T.color=r.value;applyT();$('#tMsg').textContent='Culori: '+r.parentElement.textContent.trim()+'.'});
+$('#tApp').onchange=e=>{T.app=e.target.checked;applyT()};
+$('#tMinus').onclick=()=>{T.size=Math.max(-2,T.size-2);applyT()};$('#tPlus').onclick=()=>{T.size=Math.min(12,T.size+2);applyT()};
+[['#tLh','lh'],['#tWidth','width'],['#tLs','ls']].forEach(([id,k])=>$(id).onchange=e=>{T[k]=e.target.value;applyT()});
+$('#tRules').onchange=e=>{T.rules=e.target.checked;applyT()};$('#tToc').onchange=e=>{T.toc=e.target.checked;applyT()};
+$('#tReset').onclick=()=>{T=Object.assign({},TDEF);applyT();$('#tMsg').textContent='Textul urmează din nou profilul de vedere.'};
+applyT();
+
+// ===== Citire cu voce, după modelul CLAR: bloc cu bloc, sunete-ghid, marcaj care urmărește blocul, J/K =====
+// Setările vocii stau în T (Aspectul textului) și se aplică oricărui document; profilul Nevăzător pornește sunetele-ghid și citirea automată.
+if(T.voice===undefined)Object.assign(T,{voice:'auto',rate:'1',ear:true,auto:false});
+let ac=null;
+function tone(f,d,t0=0,v=.18){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+t0;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+const EAR={h:()=>{tone(523,.15);tone(784,.4,.14)},figure:()=>{tone(1568,.2);tone(1568,.5,.24)},formula:()=>{tone(330,.2);tone(247,.5,.2)},table:()=>{tone(1000,.06);tone(1000,.06,.15);tone(1000,.06,.3)},list:()=>tone(700,.15),p:()=>{}};
+const earOn=()=>T.ear||P.orb.on;
+function ear(k){if(earOn())try{(EAR[k]||EAR.p)()}catch(e){}}
+let tts=null;(async()=>{try{tts=window.claude&&claude.use?await claude.use('tts'):null}catch(e){}setTimeout(voiceList,0)})();
+const vRate=()=>+T.rate||1;
+const CV=[['buttery','Caldă'],['airy','Aerisită'],['glassy','Clară'],['rounded','Rotundă']];
+const score=v=>(/natural|neural|enhanced|premium|online/i.test(v.name)?2:0)+(v.localService?0:1);
+const roVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^ro/i.test(v.lang)).sort((a,b)=>score(b)-score(a))}catch(e){return[]}};
+const vName=v=>v.name.replace(/^Microsoft |^Google /,'').replace(/ - .*$/,'').replace(/\(.*?\)/,'').trim()||v.name;
+function speak(text,mine=true){return new Promise(res=>{const vs=T.voice||'auto',nat=vs==='auto'?roVoices().find(x=>score(x)>=2):null;
+ if((vs.startsWith('b:')||nat)&&'speechSynthesis' in window){const v=nat||roVoices().find(x=>'b:'+x.name===vs);if(v){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=vRate();u.onend=u.onerror=()=>res();speechSynthesis.speak(u);return}}
+ if(tts){const o={rate:Math.max(.7,Math.min(1.5,vRate()))};if(mine)o.language='ro';if(vs.startsWith('c:'))o.voice=vs.slice(2);
+  tts.speak(text.slice(0,2000),o).then(res,e=>{if(e&&e.code==='not_granted'){tts=null;speak(text,mine).then(res)}else res()});return}
+ if('speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ro-RO';const v=roVoices()[0];if(v)u.voice=v;u.rate=vRate();u.onend=u.onerror=()=>res();speechSynthesis.speak(u);return}
+ res()})}
+function hush(){try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function voiceList(){const nv=roVoices().find(x=>score(x)>=2);
+ const opts=[['auto','Automată',nv?'acum: '+vName(nv)+', voce naturală':'cea mai bună disponibilă aici']];
+ if(tts)CV.forEach(([id,n])=>opts.push(['c:'+id,'Claude: '+n,'voce Claude, sună natural']));
+ roVoices().forEach(v=>opts.push(['b:'+v.name,vName(v),(score(v)>=2?'voce naturală':'voce a dispozitivului')+(v.localService?', merge și fără internet':'')]));
+ if(!opts.some(o=>o[0]===T.voice))T.voice='auto';
+ $('#voices').innerHTML=opts.map(([v,n,d])=>`<label class="vrow"><input type="radio" name="voice" value="${esc(v)}"${v===T.voice?' checked':''}><span class="vn"><b>${esc(n)}</b><small>${esc(d)}</small></span><span class="vck" aria-hidden="true">✓</span></label>`).join('');
+ $('#vNote').textContent=roVoices().length?'':'Pe acest dispozitiv nu e instalată nicio voce românească. Poți adăuga una din setările de vorbire ale sistemului.'}
+try{speechSynthesis.addEventListener('voiceschanged',voiceList)}catch(e){}
+$('#voices').addEventListener('change',e=>{if(e.target.name!=='voice')return;T.voice=e.target.value;applyT();hush();speak('Așa sună vocea aleasă.')});
+document.querySelectorAll('input[name=rate]').forEach(r=>{r.checked=r.value===String(T.rate);r.onchange=()=>{T.rate=r.value;applyT();try{tts&&tts.setRate&&tts.setRate(vRate())}catch(e){}}});
+$('#tEar').checked=T.ear;$('#tEar').onchange=e=>{T.ear=e.target.checked;applyT()};
+$('#tAuto').checked=T.auto;$('#tAuto').onchange=e=>{T.auto=e.target.checked;applyT()};
+$('#vTry').onclick=()=>{hush();speak('Celula este unitatea de bază a vieții. Plantele sunt alcătuite din celule vegetale.')};
+
+// Blocurile documentului curent, cu textul rostit exact ca în model
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+let AB=[],ri=-1,playing=false;
+function blocks(){const it=PDFS[sel];if(!it)return[];fillViewerText(it);const out=[];
+ [...$('#vwText').children].forEach(el=>{const t=el.tagName;
+  if(t==='H2'||t==='H3')out.push({el,type:'h',say:'Titlu. '+el.textContent.trim()});
+  else if(t==='UL'||t==='OL'){const items=[...el.querySelectorAll('li')].map(li=>li.textContent.trim());out.push({el,type:'list',say:'Listă cu '+pl(items.length,'punct','puncte')+'. '+items.map((x,i)=>(i+1)+'. '+speakable(x)).join(' ')})}
+  else if(t==='FIGURE'){const F=FIGS[+el.dataset.fid];if(!F)return;
+   if(F.kind==='table'){const C=Math.max(F.antet.length,...F.randuri.map(r=>r.length));out.push({el,type:'table',say:'Tabel'+(F.titlu?', '+F.titlu:'')+', '+(F.approved?'aprobat de profesor':'extras cu inteligență artificială')+'. '+pl(C,'coloană','coloane')+' și '+pl(F.randuri.length,'rând','rânduri')+(F.antet.length?': '+F.antet.join(', '):'')+'. '+F.randuri.map(r=>r.map((v,k)=>(F.antet[k]?F.antet[k]+': ':'')+(v||'gol')).join(', ')).join('. ')+'.'});return}
+   if(F.kind==='formula')out.push({el,type:'formula',say:'Formulă'+(F.approved?', aprobată de profesor':F.auto?'':', descrisă cu inteligență artificială')+'. '+(F.citire||formulaToWords(F.formula))+(F.explicatie?' Ce înseamnă: '+F.explicatie:'')});
+   else out.push({el,type:'figure',say:'Imagine, descriere '+(F.approved?'aprobată de profesor':'generată cu inteligență artificială')+'. '+speakable(F.alt.replace(/^[^:]{2,20}:\s*/,'')+(F.descriere?' '+F.descriere:''))+(F.incredere==='nesigur'?' Descrierea trebuie verificată de profesor.':'')})}
+  else if(t==='P'){const s=(el.getAttribute('aria-label')||el.textContent).trim();if(s)out.push({el,type:'p',say:speakable(s)})}});
+ return out}
+function lampTo(i,scroll=true){const L=$('#lamp'),b=AB[i];document.querySelectorAll('#vwText [aria-current]').forEach(x=>x.removeAttribute('aria-current'));
+ if(!b||!L){if(L)L.style.opacity=0;return}b.el.setAttribute('aria-current','true');
+ if($('#viewer').hidden||$('#vwTextBox').classList.contains('sr-only')){L.style.opacity=0;return}
+ L.style.transform=`translateY(${b.el.offsetTop-8}px)`;L.style.height=(b.el.offsetHeight+16)+'px';L.style.opacity=1;
+ if(scroll)b.el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function playUI(on){['#audPlay','#vwPlay'].forEach(id=>{const b=$(id);if(b)b.textContent=on?'❚❚ Pauză':'▶ Ascultă'})}
+async function playFrom(i){AB=blocks();if(!AB.length){$('#pdfMsg2').textContent='Creează întâi un PDF adaptat.';return}hush();playing=true;playUI(true);const run=++AUDRUN;
+ if(i===0){await speak('Lecție generată cu inteligență artificială. Verifică informațiile cu manualul și cu profesorul.');if(run!==AUDRUN||!playing)return}
+ for(ri=Math.max(0,i);ri<AB.length&&playing&&run===AUDRUN;ri++){const b=AB[ri];lampTo(ri);ear(b.type);await new Promise(r=>setTimeout(r,b.type==='p'?80:650));if(!playing||run!==AUDRUN)return;await speak(b.say)}
+ if(run===AUDRUN){if(ri>=AB.length){ri=-1;lampTo(-1)}stopAudio(true)}}
+let AUDRUN=0;
+function stopAudio(keep){playing=false;if(!keep)AUDRUN++;hush();playUI(false)}
+const audToggle=()=>playing?stopAudio():playFrom(Math.max(0,ri));
+function step(d){AB=AB.length?AB:blocks();if(!AB.length)return;stopAudio();ri=Math.max(0,Math.min(AB.length-1,(ri<0?0:ri)+d));const b=AB[ri];lampTo(ri);ear(b.type);const run=AUDRUN;setTimeout(()=>{if(run===AUDRUN)speak(b.say)},400)}
+$('#audPlay').onclick=audToggle;$('#vwPlay').onclick=audToggle;$('#vwPrev').onclick=()=>step(-1);$('#vwNext').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if($('#viewer').hidden||e.target.matches('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='j')step(1);else if(e.key==='k')step(-1)});
+new ResizeObserver(()=>{if(ri>=0)lampTo(ri,false)}).observe($('#vwText'));
+applyT();
+// ===== Mod profesor: aprobarea sau corectarea descrierilor generate de AI + testul de diacritice =====
+function figsOf(it){return it?[...new Set([...(it.html||'').matchAll(/data-fid="(\d+)"/g)].map(m=>+m[1]))].filter(i=>FIGS[i]&&!FIGS[i].decorativ):[]}
+function renderTeacher(){const it=PDFS[sel],ids=figsOf(it),box=$('#figRev');$('#trRebuild').hidden=!ids.length;
+ if(!it){$('#trInfo').textContent='Creează întâi un PDF adaptat ca să vezi descrierile.';box.innerHTML='';return}
+ const ap=ids.filter(i=>FIGS[i].approved).length;
+ const row=(k,v)=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`;
+ $('#trMeta').innerHTML=row('Sursa',it.label)+row('Convertit',it.date||'—')+row('Citire',it.how||'—')+row('Adaptat pentru',it.names)
+  +row('Generat cu AI','Textul e recunoscut prin OCR; textul alternativ și formulele în cuvinte sunt generate cu Claude și marcate ca atare în PDF și la citirea cu voce.')
+  +row('Verificat',ids.length?ap+' din '+ids.length+' descrieri aprobate de profesor':'Lecția nu are imagini de verificat.')
+  +row('Date personale',it.pii?it.pii+(it.pii===1?' element eliminat':' elemente eliminate')+' din text.':'Nu am găsit date personale.');$('#trInfo').textContent=ids.length?`${it.fname}: ${ap} din ${ids.length} descrieri aprobate.`:'Documentul nu are imagini sau formule de verificat.';
+ box.innerHTML=ids.map(i=>{const F=FIGS[i],fx=F.kind==='formula',warn=F.incredere==='nesigur'&&!F.approved;
+  return `<div class="fr${warn?' flag':''}" data-f="${i}">
+   <div class="frhead"><b>${F.kind==='table'?'Tabel'+(F.titlu?': '+esc(F.titlu):''):fx?'Formulă':esc(F.tip.charAt(0).toUpperCase()+F.tip.slice(1))}</b><span class="frst">${F.approved?'✓ Aprobată de profesor':warn?'⚠ Etichete neclare: de verificat':'Generată cu AI, neaprobată'}</span></div>
+   ${F.kind==='table'?`<label>Capetele de coloană (separate cu |)<textarea class="frA" rows="2">${esc(F.antet.join(' | ')||'—')}</textarea></label><label>Rândurile (unul pe linie, celulele separate cu |)<textarea class="frB" rows="6">${esc(F.randuri.map(r=>r.join(' | ')).join('\n'))}</textarea></label>`:fx?`<label>Formula<textarea class="frA" rows="2">${esc(F.formula)}</textarea></label><label>Se citește<textarea class="frB" rows="3">${esc(F.citire||'')}</textarea></label><label>Ce înseamnă<textarea class="frC" rows="3">${esc(F.explicatie||'')}</textarea></label>`
+       :`<label>Text alternativ<textarea class="frA" rows="2">${esc(F.alt)}</textarea></label><label>Descriere detaliată<textarea class="frB" rows="5">${esc(F.descriere||'')}</textarea></label>`}
+   <div class="row"><button class="tool primary frOk">${F.approved?'Salvează corectura':'Aprobă'}</button></div></div>`}).join('');
+ box.querySelectorAll('.frOk').forEach(b=>b.onclick=()=>{const card=b.closest('.fr'),F=FIGS[+card.dataset.f],a=card.querySelector('.frA').value.trim(),d=card.querySelector('.frB').value.trim();
+  if(!a){$('#trMsg').textContent='Textul nu poate fi gol.';return}
+  if(F.kind==='table'){F.antet=a==='—'?[]:a.split('|').map(x=>x.trim());F.randuri=d.split('\n').filter(x=>x.trim()).map(r=>r.split('|').map(x=>x.trim()))}else if(F.kind==='formula'){F.formula=a;F.citire=d;const e=card.querySelector('.frC');if(e)F.explicatie=e.value.trim()}else{F.alt=a;F.descriere=d}F.approved=true;F.incredere='sigur';
+  $('#trMsg').textContent='Aprobat. Apasă „Refă PDF-ul cu descrierile aprobate” ca elevul să primească varianta verificată.';renderTeacher()})}
+$('#trRebuild').onclick=async()=>{const it=PDFS[sel];if(!it)return;DOCS.tmp={img:it.img,imgs:it.imgs};NAMES.tmp=it.label;const keep=cur;cur='tmp';doc.innerHTML=it.html;
+ const r=await buildPDF(t=>$('#trMsg').textContent=t);cur=keep;if(r){Object.assign(it,r,{doc:null});renderPdfView();$('#trMsg').textContent='PDF-ul a fost refăcut cu descrierile aprobate.'}};
+// eroarea la diacritice: aliniere pe cuvinte, apoi comparare caracter cu caracter la literele cu diacritice
+const DIA=/[ăâîșțşţĂÂÎȘȚŞŢ]/;const base=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+$('#diaGo').onclick=()=>{const R=($('#diaRef').value.match(/\p{L}+/gu)||[]),Hh=($('#diaHyp').value.match(/\p{L}+/gu)||[]);
+ if(!R.length||!Hh.length){$('#diaOut').textContent='Lipește ambele texte.';return}
+ let tot=0,err=0,j=0;
+ R.forEach(w=>{const k=Hh.slice(j,j+6).findIndex(x=>base(x)===base(w));const h=k>=0?Hh[j+k]:null;if(k>=0)j+=k+1;
+  const n=[...w].filter(c=>DIA.test(c)).length;tot+=n;if(!h){err+=n;return}
+  const a=[...w.normalize('NFC')],b=[...h.normalize('NFC').replace(/ş/g,'ș').replace(/ţ/g,'ț').replace(/Ş/g,'Ș').replace(/Ţ/g,'Ț')];
+  a.forEach((c,i)=>{if(DIA.test(c)&&c!==b[i])err++});b.forEach((c,i)=>{if(DIA.test(c)&&!DIA.test(a[i]||''))err++})});
+ $('#diaOut').textContent=tot?`Eroare la diacritice: ${(err/tot*100).toFixed(1)}% (${err} din ${tot} litere cu diacritice).`:'Textul corect nu are diacritice.'};
+$('#diaFill').onclick=()=>{const it=PDFS[sel];if(!it)return;const t=document.createElement('div');t.innerHTML=it.html;t.querySelectorAll('figure').forEach(f=>f.remove());$('#diaHyp').value=t.innerText||t.textContent};
+// chenarul înainte / după: mânerul mută granița
+(()=>{const c=$('#cmp2'),r=$('#cmp2r');if(!c||!r)return;r.oninput=()=>c.style.setProperty('--pos',r.value+'%')})();
+// ===== Verificare: cele trei măsurători din temă („What to measure”) =====
+let VF={dia:[null,null],ro:{},q:[{},{},{},{},{}]};try{Object.assign(VF,JSON.parse(localStorage.getItem('adapti-verif'))||{})}catch(e){}
+const vfSave=()=>{try{localStorage.setItem('adapti-verif',JSON.stringify(VF))}catch(e){}vfSummary()};
+const DIAC=/[ăâîșțşţĂÂÎȘȚŞŢ]/,dbase=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),
+ cedil=s=>s.replace(/ş/g,'ș').replace(/ţ/g,'ț').replace(/Ş/g,'Ș').replace(/Ţ/g,'Ț');
+function diaErr(ref,hyp){const R=cedil(ref).match(/\p{L}+/gu)||[],Hh=cedil(hyp).match(/\p{L}+/gu)||[];let tot=0,err=0,j=0;
+ R.forEach(w=>{const k=Hh.slice(j,j+8).findIndex(x=>dbase(x)===dbase(w)),h=k>=0?Hh[j+k]:null;if(k>=0)j+=k+1;
+  const a=[...w.normalize('NFC')],n=a.filter(c=>DIAC.test(c)).length;tot+=n;if(!h){err+=n;return}
+  const b=[...h.normalize('NFC')];a.forEach((c,i)=>{if(DIAC.test(c)&&c!==b[i])err++});b.forEach((c,i)=>{if(DIAC.test(c)&&!DIAC.test(a[i]||''))err++})});
+ return{err,tot}}
+const vfDoc=()=>PDFS[sel]||null;
+function renderVerif(){const it=vfDoc(),n=it&&it.pageTexts?it.pageTexts.length:0;
+ {const L=[];if(it){figsOf(it).forEach(i=>{const F=FIGS[i];if(F.kind==='table'){if(!F.approved)L.push('Tabel extras cu AI, neverificat'+(F.titlu?': '+F.titlu:''))}else if(F.kind==='formula'){if(F.auto&&!F.approved)L.push('Formulă cu citire automată, neverificată: '+F.formula)}else if(F.incredere==='nesigur'&&!F.approved)L.push('Descriere marcată nesigură: '+F.alt);else if(!F.approved)L.push('Descriere generată cu AI, neaprobată: '+F.alt)});
+  if(/<table/i.test(it.html||''))L.push('Documentul conține un tabel: verifică ordinea celulelor.')}
+  $('#fcList').innerHTML=(it?(L.length?L:['Nu există elemente marcate pentru verificare în acest document.']):['Creează un PDF adaptat ca să vezi elementele marcate pentru verificare.']).map(x=>'<li>'+esc(x)+'</li>').join('')}
+ $('#vfDoc').textContent=it?`Se verifică: ${it.fname} (${n} ${n===1?'pagină':'pagini'}).`:'Creează întâi un PDF adaptat. Testele se fac pe el.';
+ document.querySelectorAll('.vfSel').forEach((s,k)=>{const v=s.value;s.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}">Pagina ${i+1}</option>`).join('');s.value=v&&+v<n?v:String(Math.min(k,Math.max(0,n-1)))});
+ // 2. ordinea de citire, pagină cu pagină
+ const box=$('#roList');if(!it||!n){box.innerHTML='';}else box.innerHTML=it.pageTexts.map((t,i)=>{const st=VF.ro[it.fname+'#'+i]||{};
+  return `<div class="ro" data-i="${i}"><div class="roimg">${it.imgs&&it.imgs[i]?`<img src="${it.imgs[i]}" alt="Originalul paginii ${i+1}">`:''}</div>
+   <div class="rotxt"><b>Pagina ${i+1}: cum o citește Adapti</b><p>${esc((it.pageOrder&&it.pageOrder[i]||t).slice(0,700))}${(it.pageOrder&&it.pageOrder[i]||t).length>700?' …':''}</p>
+   <label class="row"><input type="checkbox" class="roTwo"${st.two?' checked':''}> Pagina are două coloane</label>
+   <div class="row" role="radiogroup" aria-label="Ordinea paginii ${i+1}"><label class="row"><input type="radio" name="ro${i}" value="ok"${st.v==='ok'?' checked':''}> Corectă</label><label class="row"><input type="radio" name="ro${i}" value="bad"${st.v==='bad'?' checked':''}> Greșită</label></div></div></div>`}).join('');
+ box.querySelectorAll('.ro').forEach(r=>{const i=+r.dataset.i,key=it.fname+'#'+i,st=()=>VF.ro[key]=VF.ro[key]||{};
+  r.querySelector('.roTwo').onchange=e=>{st().two=e.target.checked;vfSave();roScore()};
+  r.querySelectorAll('input[type=radio]').forEach(x=>x.onchange=()=>{st().v=x.value;vfSave();roScore()})});
+ roScore();
+ // 3. întrebările
+ $('#qList').innerHTML=VF.q.map((q,i)=>`<li class="q" data-i="${i}"><label>Întrebarea ${i+1}<input type="text" class="qT" value="${esc(q.t||'')}"></label><label>Răspunsul așteptat<input type="text" class="qA" value="${esc(q.a||'')}"></label>
+  <div class="row"><button class="tool qSay">▶ Citește întrebarea</button><label class="row"><input type="checkbox" class="qOk"${q.ok?' checked':''}> Răspuns corect</label></div></li>`).join('');
+ $('#qList').querySelectorAll('.q').forEach(li=>{const q=VF.q[+li.dataset.i];
+  li.querySelector('.qT').onchange=e=>{q.t=e.target.value;vfSave()};li.querySelector('.qA').onchange=e=>{q.a=e.target.value;vfSave()};
+  li.querySelector('.qOk').onchange=e=>{q.ok=e.target.checked;vfSave();qScore()};
+  li.querySelector('.qSay').onclick=()=>{if(q.t){hush();speak(q.t)}}});
+ qScore();vfSummary()}
+function roScore(){const it=vfDoc();if(!it){$('#roOut').textContent='';return}const keys=(it.pageTexts||[]).map((_,i)=>VF.ro[it.fname+'#'+i]||{}),two=keys.filter(k=>k.two),ok=two.filter(k=>k.v==='ok').length,done=two.filter(k=>k.v).length;
+ VF.roRes=two.length?{ok,tot:two.length,done}:null;$('#roOut').textContent=two.length?`Ordine corectă: ${ok} din ${two.length} pagini cu două coloane${done<two.length?` (${two.length-done} încă nemarcate)`:''}.`:'Bifează paginile cu două coloane.'}
+function qScore(){const filled=VF.q.filter(q=>q.t),ok=VF.q.filter(q=>q.t&&q.ok).length;VF.qRes=filled.length?{ok,tot:5}:null;$('#qOut').textContent=filled.length?`Răspunsuri corecte: ${ok} din 5.`:'Scrie întrebările.'}
+document.querySelectorAll('.vfp').forEach((p,k)=>{p.querySelector('.vfFill').onclick=()=>{const it=vfDoc();if(!it||!it.pageTexts)return;p.querySelector('.vfHyp').value=it.pageTexts[+p.querySelector('.vfSel').value]||''}});
+$('#vfDiaGo').onclick=()=>{let E=0,Tt=0,parts=[];document.querySelectorAll('.vfp').forEach((p,k)=>{const ref=p.querySelector('.vfRef').value,hyp=p.querySelector('.vfHyp').value,o=p.querySelector('.vfRes');
+  if(!ref.trim()||!hyp.trim()){o.textContent='Lipsește un text.';VF.dia[k]=null;return}const r=diaErr(ref,hyp);E+=r.err;Tt+=r.tot;VF.dia[k]=r;
+  o.textContent=r.tot?`Eroare: ${(r.err/r.tot*100).toFixed(1)}% (${r.err} din ${r.tot} litere cu diacritice).`:'Textul corect nu are diacritice.'});
+ $('#vfDiaOut').textContent=Tt?`Eroare la diacritice pe ${VF.dia.filter(Boolean).length} pagini: ${(E/Tt*100).toFixed(1)}% (${E} din ${Tt}).`:'Completează cele două pagini.';vfSave()};
+function vfSummary(){const d=VF.dia.filter(Boolean),E=d.reduce((a,r)=>a+r.err,0),Tt=d.reduce((a,r)=>a+r.tot,0),L=[];
+ if(Tt)L.push(`Eroare la diacritice: ${(E/Tt*100).toFixed(1)}% pe ${d.length} ${d.length===1?'pagină verificată':'pagini verificate'} manual (${E} din ${Tt} litere cu diacritice).`);
+ if(VF.roRes)L.push(`Ordine de citire corectă pe ${VF.roRes.ok} din ${VF.roRes.tot} pagini cu două coloane.`);
+ if(VF.qRes)L.push(`Test cu ecranul stins: ${VF.qRes.ok} din 5 răspunsuri corecte.`);
+ $('#vfSum').textContent=L.length?L.join(' '):'Încă nu ai rezultate.'}
+$('#vfCopy').onclick=()=>{const t=$('#vfSum').textContent;navigator.clipboard.writeText(t).then(()=>$('#vfMsg').textContent='Copiat.',()=>{const r=document.createRange();r.selectNodeContents($('#vfSum'));getSelection().removeAllRanges();getSelection().addRange(r);$('#vfMsg').textContent='Textul e selectat: apasă Ctrl+C.'})};
+$('#vfReset').onclick=()=>{VF={dia:[null,null],ro:{},q:[{},{},{},{},{}]};vfSave();renderVerif();$('#vfMsg').textContent='Rezultatele au fost șterse.'};
+$('#vfListen').onclick=()=>{if(typeof playFrom==='function'){if(playing)stopAudio();else playFrom(0)}};
+// ecranul stins: un strat negru peste tot; ieșirea cu Esc sau dublu-clic (o face cel care conduce testul)
+$('#vfDark').onclick=()=>{const o=$('#blackout');o.hidden=false;o.focus()};
+$('#blackout').ondblclick=()=>{$('#blackout').hidden=true;$('#vfDark').focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#blackout').hidden){$('#blackout').hidden=true;$('#vfDark').focus()}});
+</script>
+</body></html>
